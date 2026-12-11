@@ -888,3 +888,12 @@ ol.folge li.phase-da b{color:#fff}
 .kt-regler::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:30px;background:#080808;border:2px solid var(--rot-akz);cursor:ew-resize}
 .kt-regler::-moz-range-thumb{width:14px;height:28px;border-radius:0;background:#080808;border:2px solid var(--rot-akz);cursor:ew-resize}
 .kt-skala{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--leise)}
+
+/* ---- v6.1 (11.12.2026, Rueckmeldung Ivan) ---- */
+/* Menue: der rote Hover-Balken nur an den Themen, nicht an Bereichskopf und "Alle Leistungen" */
+.gruppe-menue.mega a.bk:hover,.gruppe-menue.mega a.alle:hover{box-shadow:none}
+/* zentrierte Vorzeilen ohne Strich davor - die rote Linie steht dort schon unter der Ueberschrift */
+.wrap > .kicker::before,.kopfteil .kicker::before,.pfad .kicker::before,.hero .claim::before{display:none}
+/* Fuss: rote Linie ueber die volle Wortbreite */
+footer.fuss h4{display:inline-block}
+footer.fuss h4::after{width:100%}
