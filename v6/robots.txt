@@ -1,7 +1,0 @@
-# robots.txt - Vorlage fuer den Livegang
-# Alle Crawler erlaubt: Suchmaschinen (Google, Bing, Brave) und die Crawler der KI-Assistenten
-# (u. a. OAI-SearchBot, ChatGPT-User, GPTBot, Claude-SearchBot, Claude-User, ClaudeBot, PerplexityBot, Google-Extended).
-User-agent: *
-Allow: /
-
-Sitemap: https://techne.co.at/sitemap.xml
