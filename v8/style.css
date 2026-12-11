@@ -1101,3 +1101,17 @@ a,a[href^="tel:"]:not(.knopf):not(.kontakt-knopf),a[href^="mailto:"]:not(.knopf)
 a:hover{text-decoration-color:#fff}
 .mehr{border-bottom:2px solid var(--rot)}
 .mehr:hover{border-bottom-color:#fff}
+
+/* ---- v8.3 (11.12.2026, Rueckmeldung Ivan): Text zentriert wie bei den Symbolkacheln,
+   wo die Bloecke kurz sind: Raster mit kurzen Spalten ohne Listen, Kurzprojekte, Fussbereich.
+   Lange Texte und Listen bleiben im Blocksatz bzw. linksbuendig. */
+.raster.mittig > *{text-align:center}
+.raster.mittig > * p,.raster.mittig > * .kicker,.raster.mittig > * .kl,.raster.mittig > * .meta{text-align:center!important;margin-left:auto;margin-right:auto}
+.raster.mittig > * h3{margin-left:auto;margin-right:auto}
+.raster.mittig > div:has(> p:last-child > .mehr) > p:last-child{align-self:stretch;justify-content:center}
+.raster.mittig p:has(> .mehr + .mehr){justify-content:center}
+.kurz a{text-align:center}
+.kurz a p{text-align:center!important;margin-left:auto;margin-right:auto}
+footer.fuss .raster,footer.fuss .raster p{text-align:center!important}
+footer.fuss h4{display:table;margin-left:auto;margin-right:auto}
+footer.fuss h4::after{margin-left:auto;margin-right:auto}
