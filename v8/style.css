@@ -1,0 +1,1066 @@
+/* ================================================================
+   TECHNE Website-Prototyp v4 — Gestaltung D „Lichtkegel" (26.11.2026)
+   Drop-in fuer die Klassen des Prototyps. Tiefes Schwarz, Licht als
+   Gestaltungsmittel, Ueberschriften in normaler Schrift, zentriert.
+   Rot ausschliesslich #660000 und nur als Flaeche unter weisser Schrift.
+   Schrift Arial, Beschriftungen der Zeichen in Consolas.
+   ================================================================ */
+:root{--rot:#660000;--bg:#050505;--txt:#f1efec;--leise:#aba8a3;--linie:rgba(255,255,255,.16);--warm:255,244,226;
+  --max:1240px;--rand:clamp(20px,4.6vw,72px);--mono:Consolas,"Courier New",monospace;--kopf:76px;
+  --grau-900:#f1efec;--grau-600:#aba8a3;--grau-300:rgba(255,255,255,.16);--grau-100:#0e0e0e;--weiss:#0e0e0e;--rot-text:#fff;--schwarz:#050505}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:calc(var(--kopf) + 20px)}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+html,body{max-width:100%;overflow-x:clip}
+body{font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--txt);font-size:1.0625rem;line-height:1.62;-webkit-font-smoothing:antialiased;text-wrap:pretty}
+img{display:block;max-width:100%}
+::selection{background:var(--rot);color:#fff}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+h1,h2,h3,h4{color:#fff;font-weight:400;text-wrap:balance}
+h1{font-size:clamp(2.1rem,4.8vw,4.2rem);line-height:1.08;letter-spacing:-.015em}
+h2{font-size:clamp(1.8rem,3.4vw,2.9rem);line-height:1.12;letter-spacing:-.012em}
+h3{font-size:clamp(1.2rem,1.6vw,1.42rem);line-height:1.25}
+h4{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--leise)}
+p{margin-bottom:1em;max-width:68ch}
+p:last-child{margin-bottom:0}
+b,strong{color:#fff;font-weight:700}
+a{color:#fff;text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+li{max-width:68ch}
+[style*="color:var(--rot)"]{color:#fff!important}
+[style*="#fff4d6"]{background:#0e0e0e!important;border-left-color:#fff!important}
+
+.kl,.kicker,.meta,.claim{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--leise);display:block;font-weight:400;line-height:1.7}
+.kicker{margin-bottom:16px}
+.strich{display:none}
+.intro{font-size:clamp(1.06rem,1.4vw,1.2rem);color:var(--leise);margin-top:18px}
+.wrap{max-width:calc(var(--max) + 2*var(--rand));margin:0 auto;padding:0 var(--rand)}
+.wrap > .kicker,.wrap > h2,.wrap > .intro,.wrap > h1{text-align:center;margin-left:auto;margin-right:auto}
+.wrap > h2{max-width:24ch;margin-bottom:30px}
+.wrap > h2 + .intro{margin-top:-10px}
+.wrap > ul.strich-liste,.wrap > ul.check,.wrap > ol.folge,.wrap > .kasten,.wrap > h3{max-width:820px;margin-left:auto;margin-right:auto}
+.wrap > h3{margin-top:40px;margin-bottom:14px}
+.wrap > .intro{max-width:62ch}
+.wrap > h2 + p:not(.intro),.wrap > p{margin-left:auto;margin-right:auto}
+
+section{padding:clamp(76px,9vw,140px) 0;position:relative}
+/* die Linie laeuft zwischen den Abschnitten weiter */
+main section + section::before,main .achse + section::before{content:"";position:absolute;left:50%;top:-46px;width:1px;height:92px;
+  background:linear-gradient(180deg,transparent,rgba(255,255,255,.42) 30%,rgba(255,255,255,.42) 70%,transparent)}
+main section + section::after{content:"";position:absolute;left:50%;top:0;transform:translate(-50%,-50%);width:9px;height:9px;border-radius:50%;background:#fff;
+  box-shadow:0 0 12px 3px rgba(var(--warm),.75),0 0 44px 12px rgba(var(--warm),.25)}
+.b-strom main section + section::after{width:34px;height:9px;border-radius:0;background:linear-gradient(90deg,#fff 0 9px,transparent 9px) no-repeat,linear-gradient(#fff,#fff) no-repeat 0 4px/34px 1px;box-shadow:none;transform:translate(-4.5px,-50%)}
+.b-daten main section + section::after{width:26px;height:16px;border-radius:0;background:#000;border:1.4px solid #fff;box-shadow:0 0 12px 1px rgba(var(--warm),.5)}
+
+.raster{display:grid;gap:clamp(36px,4vw,56px) clamp(24px,2.6vw,40px);margin-top:clamp(36px,4.4vw,60px)}
+.r2{grid-template-columns:repeat(2,minmax(0,1fr))}.r3{grid-template-columns:repeat(3,minmax(0,1fr))}.r4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5.6vw,88px);align-items:start}
+.split > *{min-width:0}
+.split h2{margin-bottom:22px}
+.split:has(> .ph:not(.hat-bild)){grid-template-columns:minmax(0,720px);justify-content:center}
+.mit-platzhalter .split:has(> .ph:not(.hat-bild)){grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}
+
+/* ---------------- Prototyp-Leiste, Kopf ---------------- */
+.proto{background:#000;border-bottom:1px solid var(--linie);color:var(--leise);font-size:.78rem;padding:7px var(--rand);display:flex;gap:8px 18px;align-items:center;justify-content:center;flex-wrap:wrap}
+.proto b{color:#fff;letter-spacing:.16em}
+.proto button{font:inherit;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.35);padding:3px 10px;cursor:pointer}
+.proto button:hover{border-color:#fff}
+.sprung{position:absolute;left:-9999px;top:0;background:#fff;color:#000;padding:12px 18px;z-index:100}
+.sprung:focus{left:0}
+header.top{position:sticky;top:0;z-index:50;background:rgba(5,5,5,.86);backdrop-filter:blur(12px)}
+.top-in{max-width:calc(var(--max) + 2*var(--rand));margin:0 auto;padding:0 var(--rand);height:var(--kopf);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:24px}
+.logo{display:block;line-height:0}
+.logo img{width:168px;height:auto}
+nav.haupt{display:flex;align-items:stretch;gap:clamp(14px,2.2vw,34px);height:100%}
+nav.haupt > a,.gruppe-kopf,.kopf-kontakt a.ue,.kopf-kontakt a.tel{display:flex;align-items:center;height:100%;font:inherit;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:#e8e5e0;
+  text-decoration:none;background:none;border:0;cursor:pointer;white-space:nowrap;position:relative}
+nav.haupt > a::after,.gruppe-kopf::after,.kopf-kontakt a.ue::after{content:"";position:absolute;left:0;right:0;bottom:22px;height:1px;background:#fff;transform:scaleX(0);transition:transform .2s}
+nav.haupt > a:hover::after,nav.haupt > a.aktiv::after,.gruppe:hover .gruppe-kopf::after,.gruppe.aktiv .gruppe-kopf::after,.kopf-kontakt a.ue:hover::after,.kopf-kontakt a.ue.aktiv::after{transform:scaleX(1)}
+nav.haupt > a.aktiv,.gruppe.aktiv .gruppe-kopf{color:#fff}
+.gruppe{position:relative;height:100%}
+.gruppe-kopf .pfeil{width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:10px}
+.gruppe-menue{position:absolute;top:100%;left:-22px;min-width:290px;background:#080808;border:1px solid var(--linie);padding:10px 0;opacity:0;visibility:hidden;transform:translateY(-4px);transition:opacity .16s,transform .16s,visibility .16s}
+.gruppe:hover .gruppe-menue,.gruppe:focus-within .gruppe-menue,.gruppe.offen .gruppe-menue{opacity:1;visibility:visible;transform:none}
+.gruppe-menue a{display:block;padding:9px 22px;color:#dedbd6;text-decoration:none;font-size:.96rem}
+.gruppe-menue a:hover{background:#151515;color:#fff}
+.gruppe-menue a.aktiv{color:#fff;font-weight:700}
+.gruppe-menue.mega{display:grid;grid-template-columns:repeat(3,minmax(210px,1fr));gap:0 8px;padding:18px 10px 10px;min-width:720px}
+.gruppe-menue.mega a.bk{font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:#fff;border-bottom:1px solid var(--linie);margin:0 22px 8px;padding:6px 0 12px}
+.gruppe-menue.mega a.bk:hover{background:none;border-bottom-color:#fff}
+.gruppe-menue.mega a.alle{grid-column:1/-1;border-top:1px solid var(--linie);margin-top:10px;padding-top:14px;color:var(--leise)}
+.kopf-kontakt{display:flex;align-items:center;justify-content:flex-end;gap:clamp(14px,2vw,28px);height:100%}
+.kontakt-knopf,.knopf{display:inline-flex;align-items:center;justify-content:center;padding:15px 30px;font-size:.92rem;letter-spacing:.06em;text-decoration:none;color:#fff;background:var(--rot);
+  border:1px solid var(--rot);transition:background .2s,color .2s,border-color .2s}
+.kontakt-knopf{padding:10px 20px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase}
+.kontakt-knopf:hover,.knopf:hover{background:#fff;color:#000;border-color:#fff}
+.knopf.klar{background:transparent;border-color:rgba(255,255,255,.45)}
+.knopf.klar:hover{background:#fff;color:#000;border-color:#fff}
+.knopf-reihe{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
+.wrap > .knopf-reihe,.hero .knopf-reihe,.aktion .knopf-reihe{justify-content:center}
+.burger{display:none;width:44px;height:44px;background:none;border:0;cursor:pointer;padding:11px 9px}
+.burger span{display:block;height:1.5px;background:#fff;margin:6px 0;transition:transform .2s,opacity .2s}
+.burger.offen span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+.burger.offen span:nth-child(2){opacity:0}
+.burger.offen span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+.nur-mobil{display:none!important}
+
+/* ---------------- Kopf einer Seite: Zeichen, Text, Bild ---------------- */
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;isolation:isolate;padding-bottom:clamp(20px,3vw,44px)}
+.hero .motiv{order:0;width:100%;max-width:600px;z-index:-1;margin:18px 0 20px}
+.hero .motiv.m-licht{max-width:1100px;margin:0}
+.hero .motiv.m-licht{height:112px}
+.hero .motiv.m-licht .kg{top:22px}
+.hero .motiv .kg{top:6px}
+.hero-in{order:1;width:100%;max-width:calc(var(--max) + 2*var(--rand));padding:0 var(--rand)}
+.hero h1{max-width:19ch;margin:22px auto 24px}
+.hero-klein h1{font-size:clamp(2rem,4vw,3.5rem);max-width:22ch}
+.hero p.lead{font-size:clamp(1.05rem,1.4vw,1.22rem);color:#dcd8d2;max-width:56ch;margin-left:auto;margin-right:auto}
+.hero-schatten{display:none}
+.hero .ph{order:2;width:calc(100% - 2*var(--rand));max-width:var(--max);margin-top:clamp(36px,5vw,70px)}
+.hero .ph.hat-bild{aspect-ratio:21/9;background:none}
+.hero-klein .ph.hat-bild{aspect-ratio:3/1}
+.bild-legende{order:3;font-size:.75rem;letter-spacing:.24em;text-transform:uppercase;color:var(--leise);margin-top:4px;position:relative;padding:0 var(--rand);max-width:none}
+.achse{max-width:600px;margin-left:auto;margin-right:auto}
+.achsende{height:120px;position:relative;max-width:600px;margin:clamp(20px,4vw,60px) auto 0}
+svg text.ms{font-size:13px}
+.mini .ms{display:none}
+.achsende svg{position:absolute;left:0;top:0;width:100%;height:100%}
+
+/* ---------------- Bilder ---------------- */
+.ph{position:relative;overflow:hidden}
+.ph-43{aspect-ratio:4/3}.ph-32{aspect-ratio:3/2}.ph-34{aspect-ratio:3/4}.ph-11{aspect-ratio:1/1}.ph-31{aspect-ratio:3/1}.ph-83{aspect-ratio:8/3}
+.ph.hat-bild > img{width:100%;height:100%;object-fit:cover;
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 13%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 13%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect;transition:transform .6s ease}
+.ph:not(.hat-bild){display:none}
+.mit-platzhalter .ph:not(.hat-bild){display:flex;align-items:center;justify-content:center;padding:16px;border:1px dashed rgba(255,255,255,.3)}
+.mit-platzhalter .ph:not(.hat-bild)::before{content:attr(data-ph);white-space:pre-line;text-align:center;font-family:var(--mono);font-size:.78rem;line-height:1.5;color:var(--leise);max-width:34ch}
+.mit-platzhalter .hero .ph:not(.hat-bild){aspect-ratio:auto;margin-top:26px;max-width:520px}
+
+/* ---------------- Karten ---------------- */
+.karte{display:flex;flex-direction:column;color:inherit;text-decoration:none;min-width:0}
+.karte .inhalt{padding-top:18px;border-top:1px solid var(--linie)}
+.karte .ph.hat-bild + .inhalt{border-top:0;padding-top:6px}
+.karte h3{margin:10px 0 10px}
+.karte p{font-size:1rem;color:#d7d3cd}
+a.karte:hover h3{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+a.karte:hover .ph.hat-bild > img{transform:scale(1.03)}
+
+/* ---------------- Listen, Tabellen ---------------- */
+ul.strich-liste,ul.check{list-style:none;margin:18px 0 0}
+ul.strich-liste li,ul.check li{position:relative;padding:11px 0 11px 28px;border-top:1px solid rgba(255,255,255,.12);font-size:1rem;color:#e0dcd6}
+ul.strich-liste li::before{content:"";position:absolute;left:0;top:1.5em;width:12px;height:1px;background:#fff}
+ul.check li::before{content:"";position:absolute;left:2px;top:1em;width:11px;height:6px;border-left:1.5px solid #fff;border-bottom:1.5px solid #fff;transform:rotate(-45deg)}
+ol.folge{list-style:none;counter-reset:schritt;margin-top:8px}
+ol.folge li{counter-increment:schritt;position:relative;max-width:none;padding:26px 0 26px clamp(64px,7vw,104px);border-top:1px solid var(--linie)}
+ol.folge li::before{content:counter(schritt,decimal-leading-zero);position:absolute;left:0;top:18px;font-size:clamp(1.9rem,3vw,2.8rem);line-height:1.1;letter-spacing:-.04em;color:rgba(255,255,255,.26)}
+ol.folge li b{display:block;font-weight:400;font-size:1.2rem;margin-bottom:6px}
+ol.folge.knapp li{padding:14px 0 14px 54px;font-size:1rem}
+ol.folge.knapp li::before{font-size:1.3rem;top:15px}
+ol.folge.knapp li b{display:inline;font-size:1rem;font-weight:700}
+.tab-huelle{overflow-x:auto;margin-top:34px}
+table.tab{width:100%;border-collapse:collapse;font-size:.98rem;min-width:560px}
+table.tab th{background:var(--rot);color:#fff;text-align:left;font-weight:700;padding:13px 18px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;vertical-align:bottom}
+table.tab td{padding:15px 18px;vertical-align:top;border-bottom:1px solid var(--linie);color:#dedad4}
+table.tab tbody tr:nth-child(even) td{background:rgba(255,255,255,.035)}
+table.tab td:first-child{color:#fff;font-weight:700}
+table.tab td.mitte,table.tab th.mitte{text-align:center;color:#fff}
+table.tab .quelle{display:block;font-weight:400;font-family:var(--mono);font-size:.76rem;color:var(--leise);margin-top:4px}
+.kasten,.folgt{border:1px solid var(--linie);border-left:3px solid #fff;background:#0b0b0b;padding:26px 30px;margin-top:34px}
+.folgt{max-width:760px;margin-left:auto;margin-right:auto;border-style:dashed;border-left-style:solid;color:var(--leise)}
+blockquote{margin:34px auto;font-size:clamp(1.3rem,2.1vw,1.8rem);line-height:1.36;color:#fff;max-width:32ch;text-align:center}
+blockquote cite{display:block;margin-top:16px;font-size:.74rem;font-style:normal;color:var(--leise);letter-spacing:.24em;text-transform:uppercase}
+.fakten,.zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:32px;max-width:1000px;margin:44px auto 0;text-align:center}
+.fakt b,.zahlen b{display:block;font-weight:400;font-size:clamp(4rem,9vw,7.6rem);line-height:1;letter-spacing:-.04em;color:#fff;text-shadow:0 0 44px rgba(var(--warm),.42)}
+.fakt span,.zahlen span{display:block;margin:14px auto 0;color:var(--leise);max-width:24ch;font-size:.98rem}
+.nach{color:var(--leise);max-width:60ch;margin:clamp(36px,5vw,64px) auto 0;text-align:center}
+
+/* ---------------- Aktionsfeld, Fuss ---------------- */
+.aktion{padding:0 var(--rand) clamp(70px,9vw,130px);text-align:center}
+.aktion .wrap{max-width:980px;background:var(--rot);padding:clamp(44px,6vw,88px) clamp(24px,5vw,80px)}
+.aktion p{margin:18px auto 0;max-width:54ch;font-size:1.1rem;color:#fff}
+.aktion .knopf{background:#fff;color:var(--rot);border-color:#fff}
+.aktion .knopf:hover{background:#000;color:#fff;border-color:#000}
+.aktion .knopf.klar{background:transparent;color:#fff;border-color:rgba(255,255,255,.7)}
+.aktion .knopf.klar:hover{background:#fff;color:var(--rot);border-color:#fff}
+footer.fuss{border-top:1px solid var(--linie);padding:clamp(48px,6vw,80px) 0 34px;color:var(--leise);font-size:.94rem}
+footer.fuss .fuss-logo{width:160px;margin:0 auto clamp(36px,4.6vw,60px)}
+footer.fuss .raster{margin-top:0;gap:34px 30px}
+footer.fuss h4{margin-bottom:14px;color:#fff}
+footer.fuss p{line-height:1.9;margin-bottom:.8em}
+footer.fuss a{color:#dedbd6;text-decoration:none}
+footer.fuss a:hover{color:#fff;text-decoration:underline}
+.fuss-unten{text-align:center;margin-top:clamp(36px,5vw,64px);padding-top:26px;border-top:1px solid var(--linie);font-size:.82rem}
+.fuss-claim{display:block;color:#fff;letter-spacing:.3em;text-transform:uppercase;font-size:.72rem;margin-bottom:10px}
+.agb{max-width:78ch;margin:0 auto}
+.agb h3{margin:38px 0 12px;padding-top:22px;border-top:1px solid var(--linie)}
+.agb h3:first-child{margin-top:0;border-top:0;padding-top:0}
+.agb p{font-size:.98rem;max-width:none;padding-left:3.6em;position:relative;color:#dedad4}
+.agb p .nr{position:absolute;left:0;color:#fff;font-family:var(--mono);font-weight:400}
+main#inhalt:focus{outline:none}
+
+/* ---------------- Startseite und Leistungsuebersicht ---------------- */
+.kopfteil{max-width:62ch;margin:0 auto clamp(40px,6vw,84px);text-align:center}
+.kopfteil h2{margin:16px 0 18px}
+.kopfteil p{color:var(--leise);font-size:1.08rem;margin-left:auto;margin-right:auto}
+.inseln{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0}
+.insel{position:relative;padding:0 clamp(18px,2.6vw,44px) 30px;text-align:center}
+.insel + .insel{border-left:1px solid rgba(255,255,255,.1)}
+.insel h3{font-size:1.7rem;margin-top:8px}
+.insel h3 a{text-decoration:none}
+.insel h3 a:hover{text-decoration:underline;text-underline-offset:.2em;text-decoration-thickness:1px}
+.insel .satz{color:var(--leise);margin:6px auto 20px}
+.insel ul{list-style:none}
+.insel li{border-top:1px solid rgba(255,255,255,.12);max-width:none}
+.insel li a{display:block;padding:11px 0;text-decoration:none;color:#e0dcd6;font-size:.98rem}
+.insel li a:hover{color:#fff;background:#0d0d0d}
+.mini{height:176px;overflow:hidden;position:relative}
+.mini > .motiv{transform:scale(.7);transform-origin:top center;width:142.86%;margin-left:-21.43%}
+.mini > .motiv .kg{top:10px}
+.mini > .motiv.m-licht .kg{top:34px;--w:520px!important;--h:300px!important;--b:110px!important;--a:.34!important}
+.mehr{display:inline-block;margin-top:22px;font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:5px}
+.mehr:hover{border-bottom-color:#fff}
+
+.pachse{position:relative}
+.pachse::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.34) 6%,rgba(255,255,255,.34) 94%,transparent)}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;position:relative;margin-bottom:clamp(30px,5vw,80px)}
+.pr::before{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 14px 4px rgba(var(--warm),.8),0 0 60px 18px rgba(var(--warm),.28);z-index:2}
+.pr figure{padding:0 clamp(10px,2vw,30px)}
+.pr img{width:100%;aspect-ratio:4/3;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 13%,#000 84%,transparent);mask-image:linear-gradient(90deg,transparent,#000 13%,#000 87%,transparent),linear-gradient(180deg,transparent,#000 13%,#000 84%,transparent);-webkit-mask-composite:source-in;mask-composite:intersect}
+.pr .tx{padding:0 clamp(28px,5vw,84px)}
+.pr.dreh figure{order:2}
+.pr.dreh .tx{text-align:right}
+.pr .nr{font-size:clamp(3.4rem,6vw,5.6rem);line-height:1;color:rgba(255,255,255,.2);letter-spacing:-.04em;display:block;margin-bottom:8px}
+.pr h3{font-size:clamp(1.5rem,2.3vw,2.1rem);line-height:1.16;margin:14px 0 14px}
+.pr p{color:#d7d3cd}
+.pr.dreh p{margin-left:auto}
+.fz{margin-top:18px;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--leise)}
+.kurz{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(32px,6vw,96px);max-width:1100px;margin:0 auto}
+.kurz a{display:block;padding:28px 0;border-top:1px solid var(--linie);text-decoration:none}
+.kurz strong{display:block;font-weight:400;font-size:1.34rem;line-height:1.2;margin:8px 0 8px}
+.kurz p{color:var(--leise);font-size:.98rem}
+.kurz a:hover strong{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.wer{max-width:1000px;margin:0 auto;border-bottom:1px solid var(--linie)}
+.wer a{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:10px 48px;align-items:baseline;padding:26px 0;border-top:1px solid var(--linie);text-decoration:none}
+.wer strong{font-weight:400;font-size:1.5rem}
+.wer span{color:var(--leise)}
+.wer a:hover strong{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.mitte{text-align:center}
+.mitte .knopf-reihe{justify-content:center}
+
+.bereich .kopfteil{margin-bottom:clamp(30px,4vw,54px)}
+.bereich .gross{max-width:760px;margin:0 auto 22px}
+.themen{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0;border-top:1px solid var(--linie);border-left:1px solid var(--linie);margin-top:clamp(36px,5vw,64px)}
+.thema{display:flex;flex-direction:column;text-align:center;text-decoration:none;border-right:1px solid var(--linie);border-bottom:1px solid var(--linie);padding:0 22px 30px;transition:background .2s;overflow:hidden}
+.thema:hover{background:#0c0c0c}
+.thema strong{font-weight:400;font-size:1.34rem;line-height:1.2;margin:4px 0 10px;display:block}
+.thema span.z{color:var(--leise);font-size:.95rem}
+.thema:hover strong{text-decoration:underline;text-underline-offset:.22em;text-decoration-thickness:1px}
+.pfad{text-align:center}
+.pfad a{display:inline-block;margin:6px 14px}
+
+/* ---------------- Zeichen ---------------- */
+.motiv canvas.balken{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.motiv{height:250px;position:relative}
+.motiv svg,.motiv canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+.achse{height:260px;position:relative;margin-top:26px}
+.achse svg{position:absolute;left:0;top:0;width:100%;height:100%}
+.gl{filter:drop-shadow(0 0 5px rgba(var(--warm),.9)) drop-shadow(0 0 20px rgba(var(--warm),.45))}
+.ms{font-family:var(--mono);font-size:11px;fill:#aba8a3;letter-spacing:.06em}
+.rand{-webkit-mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent);mask-image:linear-gradient(90deg,transparent,#000 20%,#000 80%,transparent)}
+@keyframes blitz{0%,100%{opacity:.55}3%{opacity:1}5%{opacity:.3}7%{opacity:1}11%{opacity:.6}52%{opacity:.55}54%{opacity:.95}56%{opacity:.5}}
+.blitz{animation:blitz 5.2s linear infinite}
+@keyframes welle{from{transform:translateX(0)}to{transform:translateX(-200px)}}
+.welle{animation:welle 5s linear infinite}
+@keyframes bit{from{stroke-dashoffset:60}to{stroke-dashoffset:-1260}}
+.bit{stroke-dasharray:60 1260;animation:bit 4.2s linear infinite}
+@keyframes lauf{from{transform:translateY(0);opacity:0}8%{opacity:1}92%{opacity:1}to{transform:translateY(260px);opacity:0}}
+.lauf{animation:lauf 3.4s linear infinite}
+@keyframes fluss{from{-webkit-mask-position:0 0;mask-position:0 0}to{-webkit-mask-position:0 140px;mask-position:0 140px}}
+.bitlinie{-webkit-mask-image:linear-gradient(180deg,rgba(0,0,0,.2),#000 50%,rgba(0,0,0,.2));mask-image:linear-gradient(180deg,rgba(0,0,0,.2),#000 50%,rgba(0,0,0,.2));-webkit-mask-size:100% 140px;mask-size:100% 140px;animation:fluss 2.6s linear infinite}
+.kg{position:absolute;top:60px;width:var(--w);height:var(--h);transform:translateX(-50%);background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(var(--warm),var(--a)),rgba(var(--warm),calc(var(--a)*.5)) 26%,rgba(var(--warm),calc(var(--a)*.18)) 52%,rgba(var(--warm),calc(var(--a)*.05)) 70%,transparent 86%)}
+.kg::before{content:"";position:absolute;left:50%;top:0;width:var(--b);height:3px;transform:translateX(-50%);background:#fff;box-shadow:0 0 14px 3px rgba(var(--warm),.75),0 0 46px 10px rgba(var(--warm),.28)}
+@keyframes aus{0%,38%{opacity:1}48%,88%{opacity:.07}100%{opacity:1}}
+.kg.aus{animation:aus 7s ease-in-out infinite}
+@keyframes haken{0%,12%{stroke-dashoffset:90}34%,100%{stroke-dashoffset:0}}
+.haken{stroke-dasharray:90;animation:haken 5s ease-out infinite}
+.hk{opacity:0;animation:hkk 6s linear infinite}
+@keyframes hkk{0%{opacity:0}100%{opacity:0}}
+.hk.h0{animation-name:h0}.hk.h1{animation-name:h1}.hk.h2{animation-name:h2}.hk.h3{animation-name:h3}
+@keyframes h0{0%,8%{opacity:0}12%,94%{opacity:1}100%{opacity:0}}
+@keyframes h1{0%,22%{opacity:0}26%,94%{opacity:1}100%{opacity:0}}
+@keyframes h2{0%,36%{opacity:0}40%,94%{opacity:1}100%{opacity:0}}
+@keyframes h3{0%,50%{opacity:0}54%,94%{opacity:1}100%{opacity:0}}
+@keyframes stempel{0%,62%{opacity:0;transform:scale(1.5) rotate(-14deg)}68%,94%{opacity:1;transform:scale(1) rotate(-14deg)}100%{opacity:0;transform:scale(1) rotate(-14deg)}}
+.stempel{transform-box:fill-box;transform-origin:center;animation:stempel 6s ease-out infinite}
+@keyframes riss{0%{stroke-dashoffset:620}34%{stroke-dashoffset:0}92%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.riss{stroke-dasharray:620;animation:riss 9s ease-in-out infinite}
+@keyframes fenster{0%,36%{fill:transparent}46%,92%{fill:#fff}100%{fill:transparent}}
+.fe.an{stroke:#fff;animation:fenster 9s linear infinite}
+@keyframes zeiger{0%{transform:rotate(-72deg)}32%{transform:rotate(48deg)}42%{transform:rotate(30deg)}52%{transform:rotate(41deg)}60%,88%{transform:rotate(38deg)}100%{transform:rotate(-72deg)}}
+.zeiger{transform-box:view-box;transform-origin:300px 205px;animation:zeiger 7s ease-in-out infinite}
+@keyframes schlag{0%,100%{opacity:.7}90%{opacity:.7}92%{opacity:1}93.5%{opacity:.45}95%{opacity:1}97%{opacity:.75}}
+.schlag{animation:schlag 6.5s linear infinite}
+.lauf.erd{animation-duration:2.6s}
+.regen.kegel{-webkit-mask-image:radial-gradient(ellipse 46% 100% at 50% 0%,#000 38%,transparent 100%);mask-image:radial-gradient(ellipse 46% 100% at 50% 0%,#000 38%,transparent 100%)}
+.regen:not(.kegel){-webkit-mask-image:radial-gradient(ellipse 70% 80% at 50% 40%,#000 40%,transparent 100%);mask-image:radial-gradient(ellipse 70% 80% at 50% 40%,#000 40%,transparent 100%)}
+
+@keyframes dreh{to{transform:rotate(360deg)}}
+.kreis{transform-box:view-box;transform-origin:300px 128px;animation:dreh 9s linear infinite}
+@keyframes glimm{0%,100%{opacity:.35}50%{opacity:1}}
+.glimm{animation:glimm 6s ease-in-out infinite}
+@keyframes lad{0%,20%{opacity:.12}40%,90%{opacity:1}100%{opacity:.12}}
+.lad{opacity:.12;animation:lad 4.5s linear infinite}
+.lad.l1{animation-delay:.6s}.lad.l2{animation-delay:1.2s}
+@keyframes steck{0%,100%{transform:translateY(0)}45%,70%{transform:translateY(14px)}}
+.stecker{animation:steck 4.5s ease-in-out infinite}
+.motiv canvas.balken{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:cover}
+.motiv canvas.regen{object-fit:cover}
+
+/* ---------------- schmale Bildschirme ---------------- */
+@media (max-width:1120px){
+  .top-in{grid-template-columns:auto 1fr}
+  .logo{order:-1}
+  .kopf-kontakt a.ue,.kopf-kontakt a.tel{display:none}
+  .burger{display:block}
+  nav.haupt{display:none;position:absolute;left:0;right:0;top:100%;height:auto;flex-direction:column;gap:0;background:#060606;border-bottom:1px solid var(--linie);
+    padding:6px var(--rand) 26px;max-height:calc(100vh - var(--kopf));overflow-y:auto}
+  nav.haupt.offen{display:flex}
+  nav.haupt > a,.gruppe-kopf{height:auto;padding:16px 0;border-bottom:1px solid var(--linie);width:100%}
+  nav.haupt > a::after,.gruppe-kopf::after,.gruppe-kopf .pfeil{display:none}
+  .nur-mobil{display:flex!important}
+  .gruppe{height:auto}
+  .gruppe-kopf{color:var(--leise)!important;cursor:default;border-bottom:0;padding:22px 0 4px}
+  .gruppe-menue,.gruppe-menue.mega{position:static;display:block;opacity:1;visibility:visible;transform:none;border:0;padding:0;min-width:0;background:none}
+  .gruppe-menue a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .gruppe-menue.mega a.bk{margin:14px 0 0;padding:10px 0}
+  .gruppe-menue.mega a.alle{margin-top:0}
+}
+@media (max-width:900px){
+  .r3,.r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .split,.inseln,.kurz{grid-template-columns:minmax(0,1fr)}
+  .insel + .insel{border-left:0;border-top:1px solid rgba(255,255,255,.1);padding-top:20px}
+  .pachse::before,.pr::before{display:none}
+  .pr{grid-template-columns:minmax(0,1fr);margin-bottom:56px}
+  .pr.dreh figure{order:0}
+  .pr.dreh .tx{text-align:left}
+  .pr.dreh p{margin-left:0}
+  .pr figure{padding:0}
+  .pr .tx{padding:6px 0 0}
+  .wer a{grid-template-columns:minmax(0,1fr)}
+  .hero .ph.hat-bild,.hero-klein .ph.hat-bild{aspect-ratio:4/3}
+  .bild-legende{margin-top:8px}
+}
+@media (max-width:600px){
+  :root{--kopf:64px}
+  body{font-size:1rem}
+  .logo img{width:136px}
+  .r2,.r3,.r4{grid-template-columns:minmax(0,1fr)}
+  footer.fuss .r4{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .knopf-reihe .knopf{flex:1 1 100%}
+  .agb p{padding-left:0}
+  .agb p .nr{position:static;margin-right:.5em}
+  .proto{font-size:.7rem;justify-content:flex-start}
+}
+@media print{header.top,.proto,.aktion,.motiv,.achse,.achsende{display:none!important}body{background:#fff;color:#000}h1,h2,h3,b,strong,a{color:#000}}
+
+/* ================================================================
+   Fassung 2 (26.11.2026, nach Rueckmeldung): Logo rot im Licht,
+   Rot als Umrandung und Akzent, durchlaufende Linien, Aktionsfeld
+   als Rahmen statt Flaeche.
+   ================================================================ */
+:root{--kopf:108px;--pad:clamp(76px,9vw,140px);--rs:0 0 16px rgba(102,0,0,.95)}
+section{padding:var(--pad) 0}
+
+/* ---- Logo: rot, groesser, auf einem Lichtfeld ---- */
+header.top{border-bottom:2px solid var(--rot);box-shadow:0 6px 26px -6px rgba(102,0,0,.8)}
+.top-in{gap:16px}
+.logo{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;height:100%;padding:0 18px}
+/* Kein Lichtfleck mehr hinter dem Logo: der bewegte Grund hebt es ab — Lichtkegel · Blitze · Nullen und Einsen */
+.lf{position:absolute;z-index:-1;left:50%;top:0;width:460px;height:100%;transform:translateX(-50%);overflow:hidden;pointer-events:none}
+.lf-strom,.lf-daten{-webkit-mask-image:radial-gradient(ellipse 50% 72% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 72% at 50% 50%,#000 58%,transparent 100%)}
+.lf canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+/* Licht: Kegel von oben, Staerke und Ausstrahlwinkel aendern sich laufend (zwei ungleich lange Takte, damit es sich nicht sichtbar wiederholt) */
+.lf-licht i{position:absolute;left:50%;top:0;width:460px;height:150%;margin-left:-230px;transform-origin:50% 0;
+  background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(var(--warm),.95) 0,rgba(var(--warm),.84) 24%,rgba(var(--warm),.6) 46%,rgba(var(--warm),.3) 66%,rgba(var(--warm),.08) 86%,transparent 100%);
+  animation:winkel 11s ease-in-out infinite,staerke 7s ease-in-out infinite}
+.lf-licht b{position:absolute;left:50%;top:0;width:150px;height:3px;margin-left:-75px;background:#fff;box-shadow:0 0 16px 4px rgba(var(--warm),.9);animation:staerke 7s ease-in-out infinite}
+@keyframes winkel{0%,100%{transform:scaleX(.74)}22%{transform:scaleX(1.1)}48%{transform:scaleX(.86)}74%{transform:scaleX(1.18)}}
+@keyframes staerke{0%,100%{opacity:1}18%{opacity:.68}37%{opacity:.94}58%{opacity:.58}80%{opacity:.88}}
+.logo img{height:auto}
+nav.haupt{gap:clamp(12px,1.8vw,30px)}
+nav.haupt > a,.gruppe-kopf,.kopf-kontakt a.ue,.kopf-kontakt a.tel{font-size:.78rem;letter-spacing:.15em}
+nav.haupt > a::after,.gruppe-kopf::after,.kopf-kontakt a.ue::after{bottom:35px;height:2px;background:var(--rot);box-shadow:var(--rs)}
+.gruppe-menue{border-top:2px solid var(--rot)}
+.hero .motiv.m-licht.vom-logo .kg{top:0}
+.hero .motiv.m-licht.vom-logo .kg::before{display:none}
+
+/* ---- Rot als Umrandung und Akzent ---- */
+.wrap > h2::after,.kopfteil h2::after,.hero h1::after{content:"";display:block;width:64px;height:2px;margin:20px auto 0;background:var(--rot);box-shadow:var(--rs)}
+.split h2::after{content:"";display:block;width:64px;height:2px;margin:18px 0 0;background:var(--rot);box-shadow:var(--rs)}
+.aktion h2::after{display:none}
+a{text-decoration-color:var(--rot);text-decoration-thickness:2px}
+a:hover{text-decoration-color:#fff}
+.knopf,.kontakt-knopf{border-width:2px}
+.knopf.klar{border:2px solid var(--rot);box-shadow:var(--rs)}
+.knopf.klar:hover{background:var(--rot);color:#fff;border-color:var(--rot)}
+.mehr{border-bottom:2px solid var(--rot)}
+.kasten,.folgt{border-left:3px solid var(--rot)}
+[style*="#fff4d6"]{border-left-color:var(--rot)!important}
+ul.strich-liste li::before{height:2px;background:var(--rot);box-shadow:var(--rs)}
+.karte .inhalt{border-top:2px solid var(--rot)}
+.thema{position:relative}
+.thema::after{content:"";position:absolute;inset:0;border:2px solid var(--rot);box-shadow:inset 0 0 26px rgba(102,0,0,.55);opacity:0;transition:opacity .2s;pointer-events:none}
+.thema:hover::after,.thema:focus-visible::after{opacity:1}
+.insel h3::after{content:"";display:block;width:40px;height:2px;margin:12px auto 0;background:var(--rot);box-shadow:var(--rs)}
+.pr .nr{color:transparent;-webkit-text-stroke:1.5px var(--rot);text-shadow:0 0 22px rgba(102,0,0,.9)}
+.pr::before{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--rot),0 0 22px 8px rgba(102,0,0,.9)}
+ol.folge li::before{color:transparent;-webkit-text-stroke:1.2px var(--rot)}
+ol.folge.knapp li::before{-webkit-text-stroke:1px var(--rot)}
+blockquote{border-top:2px solid var(--rot);padding-top:26px}
+.zahlen > div,.fakten .fakt{border-top:2px solid var(--rot);padding-top:26px}
+.wer{border-bottom:0}
+.wer a,.kurz a{position:relative}
+.wer a::before,.kurz a::before{content:"";position:absolute;left:0;top:-1px;width:0;height:2px;background:var(--rot);box-shadow:var(--rs);transition:width .3s}
+.wer a:hover::before,.kurz a:hover::before{width:100%}
+footer.fuss{border-top:2px solid var(--rot);box-shadow:0 -6px 26px -6px rgba(102,0,0,.7)}
+footer.fuss .fuss-logo{height:auto}
+footer.fuss h4::after{content:"";display:block;width:28px;height:2px;margin-top:10px;background:var(--rot)}
+
+/* ---- Linien laufen durch: von Block zu Block, nur am Text unterbrochen ---- */
+main section + section::before,main .achse + section::before,main .hero + section::before{content:"";position:absolute;left:50%;width:1px;background:rgba(255,255,255,.5)}
+main section + section::before{top:calc(var(--pad) * -1 + 22px);height:calc(var(--pad) * 2 - 44px)}
+main .achse + section::before,main .hero + section::before{top:0;height:calc(var(--pad) - 22px)}
+main section + section::after{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--rot),0 0 18px 7px rgba(102,0,0,.9)}
+.b-strom main section + section::after{box-shadow:none}
+.b-daten main section + section::after{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--rot)}
+.achse{margin-top:26px;margin-bottom:0}
+.achsende{margin:0 auto 18px}
+.achsende::before{content:"";position:absolute;left:50%;bottom:100%;width:1px;height:calc(var(--pad) - 22px);background:rgba(255,255,255,.5)}
+
+/* ---- Aktionsfeld: Rahmen im Licht statt roter Flaeche ---- */
+.aktion .wrap{position:relative;max-width:900px;border:2px solid var(--rot);
+  background:radial-gradient(ellipse 62% 100% at 50% 0%,rgba(var(--warm),.16),rgba(var(--warm),.05) 52%,transparent 82%),#070707;
+  box-shadow:0 0 38px rgba(102,0,0,.8),inset 0 0 70px rgba(102,0,0,.22);padding:clamp(44px,5.4vw,76px) clamp(22px,5vw,72px)}
+.aktion .wrap::before{content:"";position:absolute;left:50%;top:-2px;width:130px;height:3px;transform:translateX(-50%);background:#fff;box-shadow:0 0 16px 3px rgba(var(--warm),.9)}
+.aktion p{color:#dcd8d2}
+.aktion .knopf{background:var(--rot);color:#fff;border-color:var(--rot)}
+.aktion .knopf:hover{background:#fff;color:#000;border-color:#fff}
+.aktion .knopf.klar{background:transparent;color:#fff;border-color:var(--rot)}
+.aktion .knopf.klar:hover{background:var(--rot);color:#fff;border-color:var(--rot)}
+
+/* ---- Referenzuebersicht ohne Luecken ---- */
+.felder{max-width:1000px;margin:clamp(40px,5vw,64px) auto 0}
+.felder h3{text-align:center;margin-bottom:26px}
+.felder > div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:8px 48px;align-items:baseline;padding:20px 0;border-top:1px solid var(--linie)}
+.felder > div:last-of-type{border-bottom:1px solid var(--linie)}
+.felder strong{font-weight:400;font-size:1.3rem;color:#fff}
+.felder span{color:var(--leise);font-size:.8rem;letter-spacing:.2em;text-transform:uppercase}
+.felder + p{text-align:center;color:var(--leise);margin:26px auto 0}
+
+/* ---- Logo hinterleuchtet und bewegt: rot auf Schwarz, das Licht kommt hinter den Buchstaben hervor.
+   Zwei Ebenen: (1) ein ruhiger Lichtsaum um die Buchstaben, der unregelmaessig in der Staerke schwankt,
+   (2) dahinter die weisse, weichgezeichnete Silhouette des Logos, von der ein Lichtband freigegeben wird, das langsam
+   von links nach rechts durch den Schriftzug wandert. Neutralweiss wie die Schrift. ---- */
+.lw{position:relative;display:block;line-height:0}
+.logo .lw img{width:310px;height:auto}
+.lw .hl{position:relative;filter:drop-shadow(0 0 1px rgba(255,255,255,.6)) drop-shadow(0 0 4px rgba(241,239,236,.4)) drop-shadow(0 0 11px rgba(241,239,236,.24)) drop-shadow(0 0 26px rgba(241,239,236,.14));
+  animation:hinterlicht 13s ease-in-out infinite}
+@keyframes hinterlicht{
+  0%,100%{filter:drop-shadow(0 0 1px rgba(255,255,255,.6)) drop-shadow(0 0 4px rgba(241,239,236,.4)) drop-shadow(0 0 11px rgba(241,239,236,.24)) drop-shadow(0 0 26px rgba(241,239,236,.14))}
+  21%{filter:drop-shadow(0 0 1px rgba(255,255,255,.42)) drop-shadow(0 0 4px rgba(241,239,236,.22)) drop-shadow(0 0 11px rgba(241,239,236,.1)) drop-shadow(0 0 26px rgba(241,239,236,.04))}
+  43%{filter:drop-shadow(0 0 1px rgba(255,255,255,.7)) drop-shadow(0 0 4px rgba(241,239,236,.5)) drop-shadow(0 0 11px rgba(241,239,236,.32)) drop-shadow(0 0 26px rgba(241,239,236,.2))}
+  66%{filter:drop-shadow(0 0 1px rgba(255,255,255,.48)) drop-shadow(0 0 4px rgba(241,239,236,.28)) drop-shadow(0 0 11px rgba(241,239,236,.14)) drop-shadow(0 0 26px rgba(241,239,236,.07))}
+  84%{filter:drop-shadow(0 0 1px rgba(255,255,255,.64)) drop-shadow(0 0 4px rgba(241,239,236,.44)) drop-shadow(0 0 11px rgba(241,239,236,.28)) drop-shadow(0 0 26px rgba(241,239,236,.17))}}
+.logo .lw img.hs{width:100%}
+.lw .hs{position:absolute;left:-44px;top:-44px;padding:44px;box-sizing:content-box;max-width:none;z-index:-1;filter:brightness(0) invert(1) blur(6px);opacity:.5;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 25%,#000 50%,rgba(0,0,0,.35) 75%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,rgba(0,0,0,.35) 25%,#000 50%,rgba(0,0,0,.35) 75%,transparent 100%);
+  -webkit-mask-size:58% 100%;mask-size:58% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:-140% 0;mask-position:-140% 0;
+  animation:lichtband 11s cubic-bezier(.4,.1,.6,.9) infinite}
+@keyframes lichtband{0%{-webkit-mask-position:-140% 0;mask-position:-140% 0}74%,100%{-webkit-mask-position:240% 0;mask-position:240% 0}}
+@media (prefers-reduced-motion:reduce){.lw .hl{animation:none}.lw .hs{display:none}}
+/* ---- Zeichen Elektrotechnik als technische Zeichnung: Mittellinie, Teilung, Bemassung; ein Lichtpuls laeuft auf der Kurve nach rechts ---- */
+svg text.ms.gr{font-size:17px;fill:#f1efec;letter-spacing:0}
+@media (max-width:600px){.motiv text.ms.kl{display:none}}
+.motiv svg.aus{-webkit-mask-image:linear-gradient(90deg,#000 0,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,#000 0,#000 84%,transparent 100%)}
+.zp.fein{filter:drop-shadow(0 0 2px rgba(255,255,255,.9))}
+.zp{stroke-dasharray:60 940;animation:zp 7s linear infinite}
+.zp.schweif{stroke-dasharray:170 830;animation-name:zps}
+.zp.zwei{animation-delay:-3.5s}
+@keyframes zp{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+@keyframes zps{from{stroke-dashoffset:1110}to{stroke-dashoffset:110}}
+.welle{animation-direction:reverse}   /* Netzanalyse laeuft in dieselbe Richtung wie der Puls: nach rechts */
+/* ---- Zeichen, Fassung 2 ---- */
+.motiv canvas.puls{-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(90deg,transparent,#000 22%,#000 78%,transparent)}
+.dreh3{animation:welle 13s linear infinite;filter:drop-shadow(0 0 3px rgba(var(--warm),.75))}
+.weit{filter:blur(8px);opacity:.14;animation:weit 6.5s linear infinite}
+@keyframes weit{0%,89%,100%{opacity:.14}92%{opacity:.75}93.5%{opacity:.25}95%{opacity:.7}98%{opacity:.3}}
+@keyframes schlag{0%,89%,100%{opacity:.86}92%{opacity:1}93.5%{opacity:.6}95%{opacity:1}98%{opacity:.9}}
+.schild{animation:schild 7s ease-in-out infinite}
+@keyframes schild{0%,38%{fill:rgba(255,244,226,.1)}48%,88%{fill:rgba(255,244,226,.34)}100%{fill:rgba(255,244,226,.1)}}
+
+@media (min-width:1281px) and (max-width:1520px){
+  nav.haupt{gap:14px}
+  nav.haupt > a,.gruppe-kopf,.kopf-kontakt a.ue{letter-spacing:.09em}
+  .kopf-kontakt{gap:14px}
+}
+@media (min-width:1281px) and (max-width:1400px){.kopf-kontakt a.tel{display:none}}
+@media (max-width:1280px){
+  .top-in{grid-template-columns:auto 1fr}
+  .logo{order:-1;padding:0 18px}
+  .kopf-kontakt a.ue,.kopf-kontakt a.tel{display:none}
+  .burger{display:block}
+  nav.haupt{display:none;position:absolute;left:0;right:0;top:100%;height:auto;flex-direction:column;gap:0;background:#060606;border-bottom:1px solid var(--linie);
+    padding:6px var(--rand) 26px;max-height:calc(100vh - var(--kopf));overflow-y:auto}
+  nav.haupt.offen{display:flex}
+  nav.haupt > a,.gruppe-kopf{height:auto;padding:16px 0;border-bottom:1px solid var(--linie);width:100%;font-size:.8rem}
+  nav.haupt > a::after,.gruppe-kopf::after,.gruppe-kopf .pfeil{display:none}
+  .nur-mobil{display:flex!important}
+  .gruppe{height:auto}
+  .gruppe-kopf{color:var(--leise)!important;cursor:default;border-bottom:0;padding:22px 0 4px}
+  .gruppe-menue,.gruppe-menue.mega{position:static;display:block;opacity:1;visibility:visible;transform:none;border:0;padding:0;min-width:0;background:none}
+  .gruppe-menue a{padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1)}
+  .gruppe-menue.mega a.bk{margin:14px 0 0;padding:10px 0}
+  .gruppe-menue.mega a.alle{margin-top:0}
+}
+@media (max-width:900px){
+  .felder > div{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:600px){
+  :root{--kopf:74px}
+  .logo{padding:0 12px 0 0}
+  .kontakt-knopf{padding:9px 11px;letter-spacing:.1em}
+  .lf{width:240px}
+  .lf-licht i{width:240px;margin-left:-120px}
+  .lf-licht b{width:96px;margin-left:-48px}
+  .logo .lw img{width:190px}
+  .lw .hs{left:-30px;top:-30px;padding:30px;filter:brightness(0) invert(1) blur(4px)}
+}
+@media print{.lf,.lw .hs{display:none}}
+
+/* ================================================================
+   Fassung 15 (26.11.2026, Entscheid Ivan nach der Pruefung gegen die
+   Lichtbuch-Bibliothek): Bewegung in Kacheln nur unter dem Zeiger ·
+   Rot in drei festen Rollen · Kontakt im Kopf als Rahmen · Helligkeit
+   nach Wichtigkeit · feste Schriftgroessen-Leiter · Platz fuer ein
+   Portraet im Kontaktfeld.
+   ================================================================ */
+
+/* ---- 1 · Schriftgroessen-Leiter: acht Stufen und eine Schaugroesse fuer Zahlen ---- */
+:root{--f-kl:.78rem;--f-nb:.97rem;--f-tx:1.0625rem;--f-ld:clamp(1.08rem,1.4vw,1.2rem);--f-t3:1.38rem;--f-t2:clamp(1.5rem,2.3vw,2.1rem);
+  --f-h2:clamp(1.8rem,3.4vw,2.9rem);--f-h1:clamp(2.1rem,4.4vw,3.8rem);--f-zahl:clamp(4rem,9vw,7.6rem)}
+h4,.kl,.kicker,.meta,.claim,.proto,nav.haupt > a,.gruppe-kopf,.kopf-kontakt a.ue,.kopf-kontakt a.tel,.gruppe-menue.mega a.bk,.kontakt-knopf,.bild-legende,
+.mit-platzhalter .ph:not(.hat-bild)::before,table.tab th,table.tab .quelle,blockquote cite,.fuss-unten,.fuss-claim,.mehr,.fz,.felder span{font-size:var(--f-kl)}
+.gruppe-menue a,.knopf,.karte p,ul.strich-liste li,ul.check li,ol.folge.knapp li,ol.folge.knapp li b,table.tab,.fakt span,.zahlen span,footer.fuss,.agb p,.insel li a,.kurz p,.thema span.z{font-size:var(--f-nb)}
+.intro,.hero p.lead,.aktion p,.kopfteil p{font-size:var(--f-ld)}
+h3,ol.folge li b,.kurz strong,.wer strong,.thema strong,.felder strong,ol.folge.knapp li::before{font-size:var(--f-t3)}
+.insel h3,.pr h3,blockquote,ol.folge li::before{font-size:var(--f-t2)}
+h2{font-size:var(--f-h2)}
+h1,.hero-klein h1,.pr .nr{font-size:var(--f-h1)}
+.fakt b,.zahlen b{font-size:var(--f-zahl)}
+@media (max-width:1280px){nav.haupt > a,.gruppe-kopf{font-size:var(--f-kl)}}
+/* Groessen, die in den uebernommenen Seiten direkt am Element stehen, auf die Leiter ziehen */
+[style*="font-size:.82rem"]{font-size:var(--f-kl)!important}
+[style*="font-size:.88rem"],[style*="font-size:.9rem"],[style*="font-size:.92rem"],[style*="font-size:.93rem"],[style*="font-size:.95rem"]{font-size:var(--f-nb)!important}
+[style*="font-size:1.14rem"]{font-size:var(--f-ld)!important}
+[style*="font-size:1.34rem"]{font-size:var(--f-t3)!important}
+main .agb h3{font-size:var(--f-ld)}
+
+/* ---- 2 · Rot hat drei Rollen: Logo · Anklickbares · Gliederungslinie. Alles andere ist neutral; roter Schein nur noch am Kontaktfeld ---- */
+:root{--rs:none}
+header.top{box-shadow:0 6px 22px -8px rgba(102,0,0,.5)}
+footer.fuss{box-shadow:none}
+ul.strich-liste li::before{height:1px;background:rgba(255,255,255,.5)}
+.kasten,.folgt{border-left-color:#fff}
+[style*="#fff4d6"]{border-left-color:#fff!important}
+.karte .inhalt{border-top:1px solid var(--linie)}
+.thema::after{box-shadow:none}
+.insel h3::after,footer.fuss h4::after{display:none}
+.pr .nr{-webkit-text-stroke:1.2px rgba(255,255,255,.3);text-shadow:none}
+.pr::before,main section + section::after,.b-daten main section + section::after{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--rot)}
+.b-strom main section + section::after{box-shadow:none}
+ol.folge li::before{-webkit-text-stroke:1.2px rgba(255,255,255,.34)}
+ol.folge.knapp li::before{-webkit-text-stroke:1px rgba(255,255,255,.34)}
+blockquote,.zahlen > div,.fakten .fakt{border-top:1px solid var(--linie)}
+.knopf.klar{border:2px solid rgba(255,255,255,.45);box-shadow:none}
+.knopf.klar:hover{background:#fff;color:#000;border-color:#fff}
+.aktion .knopf.klar{border-color:var(--rot)}
+.aktion .knopf.klar:hover{background:var(--rot);color:#fff;border-color:var(--rot)}
+/* Kontakt im Kopf: Rahmen statt Flaeche, damit neben dem Logo keine zweite rote Flaeche steht */
+.kontakt-knopf{background:transparent;border:2px solid var(--rot);color:#fff}
+.kontakt-knopf:hover{background:var(--rot);color:#fff;border-color:var(--rot)}
+
+/* ---- 3 · Helligkeit nach Wichtigkeit: die Kacheln der Fachgebiete und Themen stehen im Licht von oben, Listentext tritt zurueck ---- */
+.insel,.thema{background:linear-gradient(180deg,rgba(var(--warm),.1) 0,rgba(var(--warm),.045) 34%,rgba(var(--warm),.012) 62%,transparent 86%)}
+.thema:hover{background:linear-gradient(180deg,rgba(var(--warm),.15) 0,rgba(var(--warm),.07) 40%,#0c0c0c 90%)}
+.inseln{border-top:1px solid rgba(255,255,255,.34)}
+.themen{border-top-color:rgba(255,255,255,.34)}
+.mini{height:206px}
+.mini > .motiv{transform:scale(.86);width:116.28%;margin-left:-8.14%}
+.insel h3{margin-top:0}
+ul.strich-liste li,ul.check li,.karte p,.insel li a{color:#bfbbb5}
+.insel li a:hover{color:#fff}
+
+/* ---- 5 · Kontaktfeld: Platz fuer ein Portraet links vom Text (Foto folgt; sichtbar mit "Bildplatzhalter einblenden") ---- */
+.aktion .ph-kopf{width:168px;aspect-ratio:1/1;margin:0 auto}
+.aktion .ph-kopf.hat-bild > img{border-radius:50%;-webkit-mask-image:none;mask-image:none}
+.mit-platzhalter .aktion .wrap,.aktion .wrap:has(.ph-kopf.hat-bild){display:grid;grid-template-columns:168px minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center;text-align:left}
+.mit-platzhalter .aktion .wrap p,.aktion .wrap:has(.ph-kopf.hat-bild) p{margin-left:0}
+.mit-platzhalter .aktion .knopf-reihe,.aktion .wrap:has(.ph-kopf.hat-bild) .knopf-reihe{justify-content:flex-start}
+@media (max-width:760px){
+  .mit-platzhalter .aktion .wrap,.aktion .wrap:has(.ph-kopf.hat-bild){grid-template-columns:minmax(0,1fr);text-align:center}
+  .mit-platzhalter .aktion .wrap p,.aktion .wrap:has(.ph-kopf.hat-bild) p{margin-left:auto}
+  .mit-platzhalter .aktion .knopf-reihe,.aktion .wrap:has(.ph-kopf.hat-bild) .knopf-reihe{justify-content:center}
+}
+
+/* ================================================================
+   Fassung 16 (26.11.2026, nach Durchsicht Ivan): Lichtkegel bewegt ·
+   vier Zeichen der Lichtplanung neu bewegt · Lupe faehrt · Abzweige
+   der Elektrotechnik enden an Verbrauchern · der Punkt der
+   Gebaeudeautomation wandert von Geraet zu Geraet · Zeichen in
+   Kacheln zeigen ihre Wirkung in der ersten Sekunde · Zeichen fuer
+   die Kundengruppen.
+   ================================================================ */
+.kopfteil .knopf-reihe{justify-content:center}
+
+/* ---- Lichtkegel: der Verlauf liegt in ::after, damit sich Ausstrahlwinkel und Staerke aendern koennen, ohne die Leuchte zu verzerren ---- */
+.kg{background:none}
+.kg::after{content:"";position:absolute;inset:0;transform-origin:50% 0;background:radial-gradient(ellipse 50% 100% at 50% 0%,rgba(var(--warm),var(--a)),rgba(var(--warm),calc(var(--a)*.5)) 26%,rgba(var(--warm),calc(var(--a)*.18)) 52%,rgba(var(--warm),calc(var(--a)*.05)) 70%,transparent 86%)}
+.motiv.m-licht:not(.vom-logo) .kg::after{animation:winkel 9s ease-in-out infinite,staerke 6s ease-in-out infinite}
+.motiv.m-licht:not(.vom-logo) .kg::before{animation:staerke 6s ease-in-out infinite}
+.mini .motiv.m-licht .kg::after{animation-duration:4.6s,3.1s}
+.mini .motiv.m-licht .kg::before{animation-duration:3.1s}
+
+/* ---- Ruhe und Lauf in Kacheln und Listen: alles steht; .rv zeigt in Ruhe das fertige Bild ---- */
+:is(.thema:not(:hover):not(:focus-visible),.wer a:not(:hover):not(:focus-visible)) .mini *,:is(.thema:not(:hover):not(:focus-visible),.wer a:not(:hover):not(:focus-visible)) .mini *::before,:is(.thema:not(:hover):not(:focus-visible),.wer a:not(:hover):not(:focus-visible)) .mini *::after{animation-play-state:paused}
+:is(.thema:not(:hover):not(:focus-visible),.wer a:not(:hover):not(:focus-visible)) .mini .rv{animation:none!important}
+:is(.thema:not(:hover):not(:focus-visible),.wer a:not(:hover):not(:focus-visible)) .mini .zp{opacity:0}
+:is(.thema:not(:hover):not(:focus-visible),.wer a:not(:hover):not(:focus-visible)) .mini .lad{animation:none;opacity:1}
+:is(.thema:not(:hover):not(:focus-visible),.wer a:not(:hover):not(:focus-visible)) .mini .stecker{animation:none;transform:translateY(14px)}
+
+/* ---- Lichtberechnung ---- */
+.iso{stroke-dasharray:100;animation:iso 4.4s ease-out infinite both}
+@keyframes iso{0%{stroke-dashoffset:100;opacity:1}22%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+.isot{animation:isot 4.4s linear infinite both}
+@keyframes isot{0%,16%{opacity:0}26%,86%{opacity:1}100%{opacity:0}}
+.rp{opacity:.3;animation:rp 2.2s ease-in-out infinite}
+.rp.hell{opacity:1}
+@keyframes rp{0%,100%{opacity:.22}14%{opacity:1}38%{opacity:.22}}
+/* ---- Lichtkonzept: drei Szenen ---- */
+.sz.g{animation:szg 5.4s ease-in-out infinite}
+.sz.a1{animation:sza1 5.4s ease-in-out infinite}
+.sz.a2{animation:sza2 5.4s ease-in-out infinite}
+@keyframes szg{0%,17%{opacity:1}23%,56%{opacity:.16}62%,93%{opacity:.6}100%{opacity:1}}
+@keyframes sza1{0%,17%{opacity:.05}23%,93%{opacity:1}100%{opacity:.05}}
+@keyframes sza2{0%,17%{opacity:.05}23%,56%{opacity:1}62%,93%{opacity:.12}100%{opacity:.05}}
+.szt{fill-opacity:0}
+.szt.t0{fill-opacity:.9;animation:szt0 5.4s linear infinite}
+.szt.t1{animation:szt1 5.4s linear infinite}
+.szt.t2{animation:szt2 5.4s linear infinite}
+@keyframes szt0{0%,17%{fill-opacity:.9}23%,93%{fill-opacity:0}100%{fill-opacity:.9}}
+@keyframes szt1{0%,17%{fill-opacity:0}23%,56%{fill-opacity:.9}62%,100%{fill-opacity:0}}
+@keyframes szt2{0%,56%{fill-opacity:0}62%,93%{fill-opacity:.9}100%{fill-opacity:0}}
+/* ---- Sicherheitsbeleuchtung: Netzausfall ---- */
+.kg.ausfall{animation:ausfall 5s linear infinite}
+@keyframes ausfall{0%,6%{opacity:1}8%{opacity:.3}10%{opacity:.9}12%{opacity:.15}14%{opacity:.7}17%,70%{opacity:.04}78%,100%{opacity:1}}
+.schild2{fill:rgba(255,244,226,.2);animation:schild2 5s linear infinite}
+@keyframes schild2{0%,14%{fill:rgba(255,244,226,.16)}19%,70%{fill:rgba(255,244,226,.48)}78%,100%{fill:rgba(255,244,226,.16)}}
+/* eigener Name: .pfeil gehoert dem Pfeil im Menue */
+.wegpfeil{animation:wegpfeil 5s ease-in-out infinite}
+@keyframes wegpfeil{0%,20%{transform:translateX(0)}30%{transform:translateX(7px)}40%{transform:translateX(0)}50%{transform:translateX(7px)}60%,100%{transform:translateX(0)}}
+/* ---- Hinterleuchtungstechnik: aufdimmen, Schimmer zieht durch ---- */
+.hlicht{animation:hlicht 5.6s ease-in-out infinite}
+.hadern{animation:hadern 5.6s ease-in-out infinite}
+@keyframes hlicht{0%,5%{opacity:.05}32%,84%{opacity:1}100%{opacity:.05}}
+@keyframes hadern{0%,5%{opacity:.25}32%,84%{opacity:1}100%{opacity:.25}}
+.hzug{opacity:0;animation:hzug 5.6s linear infinite}
+@keyframes hzug{0%,34%{transform:translateX(-170px);opacity:0}39%,74%{opacity:.6}80%,100%{transform:translateX(170px);opacity:0}}
+/* ---- Pruefen: die Lupe faehrt die Leitung ab; der Inhalt verschiebt sich um die Vergroesserung (3,2-fach) gegenlaeufig ---- */
+.lupe{animation:lupe 5s ease-in-out infinite}
+.lupe-in{animation:lupein 5s ease-in-out infinite}
+@keyframes lupe{0%{transform:translateX(0)}22%{transform:translateX(-84px)}50%,56%{transform:translateX(0)}78%{transform:translateX(84px)}100%{transform:translateX(0)}}
+@keyframes lupein{0%{transform:translateX(0)}22%{transform:translateX(268.8px)}50%,56%{transform:translateX(0)}78%{transform:translateX(-268.8px)}100%{transform:translateX(0)}}
+/* ---- Gebaeude: der Umriss zeichnet sich nur im Seitenkopf, die Fenster gehen rasch der Reihe nach an ---- */
+.fe.an{fill:#fff;animation:fenster2 3.4s linear infinite both}
+@keyframes fenster2{0%,5%{fill:transparent}9%,72%{fill:#fff}80%,100%{fill:transparent}}
+.riss{animation:riss2 2.2s ease-out 1 both}
+@keyframes riss2{from{stroke-dashoffset:620}to{stroke-dashoffset:0}}
+.mini .riss{animation:none}
+/* ---- Zeichen der Kundengruppen ---- */
+.knauf{animation:knauf 2.4s ease-in-out infinite}
+@keyframes knauf{0%,100%{transform:translateY(0)}8%{transform:translateY(5px)}18%{transform:translateY(0)}}
+.kling{opacity:.85;animation:kling 2.4s ease-out infinite}
+@keyframes kling{0%,6%{opacity:0}12%{opacity:1}55%{opacity:.25}100%{opacity:0}}
+.seil{transform-box:fill-box;transform-origin:50% 0;animation:seil 4s ease-in-out infinite}
+@keyframes seil{0%,100%{transform:scaleY(1)}50%{transform:scaleY(2.6)}}
+.last{animation:last 4s ease-in-out infinite}
+@keyframes last{0%,100%{transform:translateY(0)}50%{transform:translateY(41.6px)}}
+/* Liste der Kundengruppen auf der Startseite: Zeichen vor dem Namen */
+.wer a{grid-template-columns:112px minmax(0,1fr) minmax(0,1.3fr);gap:10px 36px;align-items:center;padding:18px 0}
+.mini.wz{display:block;width:112px;height:86px}
+.mini.wz > .motiv{transform:none;width:100%;height:100%;margin:0}
+@media (max-width:900px){
+  .wer a{grid-template-columns:84px minmax(0,1fr);gap:4px 20px}
+  .mini.wz{grid-row:1 / span 2;width:84px;height:65px}
+}
+
+/* ---- Elektrotechnik: jeder Abzweig der Mittellinie endet an einem Verbraucher - Steckdose, Leuchte, Schalter ---- */
+.b-strom main section + section::after{width:120px;height:40px;border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='60' cy='20' r='4.5' fill='white' stroke='none'/%3E%3Cpath d='M65 20H86'/%3E%3Ccircle cx='99' cy='20' r='12.5'/%3E%3Ccircle cx='94.5' cy='20' r='1.8' fill='white' stroke='none'/%3E%3Ccircle cx='103.5' cy='20' r='1.8' fill='white' stroke='none'/%3E%3Cpath d='M99 7.5v3.2M99 29.3v3.2'/%3E%3C/svg%3E") center/100% 100% no-repeat;box-shadow:none;
+  transform:translate(-50%,-50%);filter:drop-shadow(0 0 5px rgba(var(--warm),.6))}
+.b-strom main section:nth-of-type(3n) + section::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='60' cy='20' r='4.5' fill='white' stroke='none'/%3E%3Cpath d='M55 20H29'/%3E%3Cpath d='M21 3.5a9.5 9.5 0 0 1 5.6 17.2c-1 .8-1.6 1.8-1.6 3.1V26h-8v-2.2c0-1.3-.6-2.3-1.6-3.1A9.5 9.5 0 0 1 21 3.5z'/%3E%3Cpath d='M17.5 30h7M18.6 34h4.8'/%3E%3C/svg%3E")}
+.b-strom main section:nth-of-type(3n+1) + section::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' fill='none' stroke='white' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='60' cy='20' r='4.5' fill='white' stroke='none'/%3E%3Cpath d='M65 20H86'/%3E%3Crect x='86' y='6.5' width='27' height='27' rx='3'/%3E%3Crect x='92.5' y='11.5' width='14' height='17' rx='1.5'/%3E%3Cpath d='M92.5 20h14' opacity='.55'/%3E%3C/svg%3E")}
+
+/* ================================================================
+   Fassung 18 (26.11.2026, Entscheid Ivan): Gebaeudeautomation mit
+   sechs Themen - KNX, DALI-Lichtsteuerung, Smart Home,
+   Gebaeudeleittechnik, Energiemonitoring, EU-Gebaeuderichtlinie.
+   ================================================================ */
+/* sechs Themen stehen in zwei Reihen zu drei statt fuenf und eins */
+.themen:has(> .thema:is(:nth-child(5),:nth-child(6)):last-child){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.themen:has(> .thema:is(:nth-child(5),:nth-child(6)):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.themen:has(> .thema:is(:nth-child(5),:nth-child(6)):last-child){grid-template-columns:minmax(0,1fr)}}
+/* KNX: Taster, Lichtpunkt auf dem Bus, Geraete antworten */
+.kxt{fill-opacity:.15;animation:kxt 4.4s linear infinite}
+@keyframes kxt{0%,8%{fill-opacity:.95}15%,100%{fill-opacity:.15}}
+.kx{fill-opacity:.8;animation:kx 4.4s linear infinite both}
+@keyframes kx{0%,3%{fill-opacity:0}8%,70%{fill-opacity:.8}80%,100%{fill-opacity:0}}
+.kxp{animation:kxp 4.4s linear infinite}
+@keyframes kxp{0%,6%{transform:translateX(0);opacity:1}16%{transform:translateX(80px);opacity:1}27%{transform:translateX(160px);opacity:1}38%,44%{transform:translateX(240px);opacity:1}
+  50%,93%{transform:translateX(240px);opacity:0}94%{transform:translateX(0);opacity:0}100%{transform:translateX(0);opacity:1}}
+/* DALI: jede Leuchte dimmt fuer sich */
+.dk{animation:dk 3.6s ease-in-out infinite both}
+@keyframes dk{0%,100%{opacity:1}22%{opacity:.1}46%{opacity:.62}70%{opacity:.26}}
+/* Leitebene: der Verlauf zeichnet sich */
+.trend{stroke-dasharray:100;animation:trend 3.8s ease-out infinite}
+@keyframes trend{0%{stroke-dashoffset:100;opacity:1}32%,86%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
+
+/* Fassung 24: fuenf Themen symmetrisch (drei oben, zwei mittig darunter) */
+@media (min-width:901px){
+.themen:has(> .thema:nth-child(5):last-child){grid-template-columns:repeat(6,minmax(0,1fr));border-top:0;border-left:0}
+.themen:has(> .thema:nth-child(5):last-child) > .thema{grid-column:span 2;border:1px solid var(--linie);margin:0 -1px -1px 0}
+.themen:has(> .thema:nth-child(5):last-child) > .thema:nth-child(-n+3){border-top-color:rgba(255,255,255,.34)}
+.themen:has(> .thema:nth-child(5):last-child) > .thema:nth-child(4){grid-column:2 / span 2}
+}
+@media (min-width:601px) and (max-width:900px){.themen:has(> .thema:nth-child(5):last-child) > .thema:nth-child(5){grid-column:1 / -1}}
+/* Fassung 24: Bilder mit Bildzeile, Haeuser-Galerie */
+figure.bildfig{margin:0}
+figure.bildfig figcaption{font-family:var(--mono);font-size:.8rem;letter-spacing:.06em;color:var(--leise);margin-top:10px}
+.bild-sek{padding-bottom:0}
+.haeuser{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:clamp(28px,4vw,48px)}
+@media (max-width:900px){.haeuser{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.haeuser{grid-template-columns:minmax(0,1fr)}}
+
+/* Fassung 20 (Kontrolllauf): Menue schliesst per Tastatur, Tabellenhinweis am Telefon */
+@media (min-width:1281px){.gruppe.zu .gruppe-menue{opacity:0!important;visibility:hidden!important}}
+.tab-huelle.rollt::before{content:"Tabelle seitlich verschieben \2192";display:block;position:sticky;left:0;width:max-content;font-family:var(--mono);font-size:.78rem;letter-spacing:.06em;color:var(--grau-600);padding-bottom:10px}
+
+/* ================================================================
+   Fassung v6 (11.12.2026, Rueckmeldung Jelena):
+   1 Logo ruhig, ohne Lichtsaum und Lichtband
+   2 Rot sichtbar machen: #660000 hat auf Schwarz nur 1,5:1 Kontrast und
+     verschwindet. Fuer Linien, Marken und grosse Ziffern auf dunklem Grund
+     gilt das aufgehellte TECHNE-Rot CMYK 0/100/100/35 (= #A60000) — der
+     Sonderfall aus der wellhotel-Anzeige, Nachtrag im CI-Brief offen.
+     Flaechenrot #660000 bleibt fuer Knoepfe und Tabellenkopf.
+   3 weniger Weiss: Fliesstext leicht zurueck, Ueberschriften fett,
+     rote Striche vor Vorzeilen, Ziffern voll in Rot
+   4 Kontakt: Stadtfoto entfernt, gezeichnetes Einsatzgebiet
+   5 Bewegung beim Lesen statt am Logo (dynamik.js)
+   ================================================================ */
+:root{--rot:#660000;--rot-akz:#A60000;--txt:#d6d2cc}
+body{color:var(--txt)}
+
+/* ---- 1 · Logo ruhig ---- */
+.lw .hl{filter:none!important;animation:none!important}
+.lw .hs,.lf{display:none!important}
+header.top{box-shadow:none;border-bottom:2px solid var(--rot-akz)}
+
+/* ---- 3 · Ueberschriften fett, Text zurueck ---- */
+h1,h2,h3{font-weight:700;color:#fff}
+h1{letter-spacing:-.022em}
+h2{letter-spacing:-.018em}
+ol.folge li b,.kurz strong,.wer strong,.thema strong,.felder strong{font-weight:700}
+.kurz p,.wer span,.pr p,.kopfteil p,.intro{color:#b9b5af}
+
+/* ---- 2 · Rot in Linie, Marke, Ziffer ---- */
+.wrap > h2::after,.kopfteil h2::after,.hero h1::after{background:var(--rot-akz);height:3px;width:72px}
+.split h2::after{background:var(--rot-akz);height:3px}
+.insel h3::after,footer.fuss h4::after{display:block;content:"";width:30px;height:2px;background:var(--rot-akz);margin-top:10px}
+.insel h3::after{margin:12px auto 0}
+main section + section::after,.pr::before,.b-daten main section + section::after{box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--rot-akz)}
+.inseln,.themen{border-top-color:var(--rot-akz)}
+blockquote,.zahlen > div,.fakten .fakt{border-top:2px solid var(--rot-akz)}
+.kasten,.folgt,[style*="#fff4d6"]{border-left-color:var(--rot-akz)!important}
+[style*="border-left:3px solid var(--rot)"]{border-left-color:var(--rot-akz)!important}
+ul.strich-liste li::before{height:2px;background:var(--rot-akz)}
+ul.check li::before{border-left:2px solid var(--rot-akz);border-bottom:2px solid var(--rot-akz)}
+/* grosse Ziffern voll in Rot — gross genug, dass das dunklere Rot traegt */
+ol.folge li::before,ol.folge.knapp li::before{color:var(--rot-akz);-webkit-text-stroke-width:0}
+.pr .nr{color:var(--rot-akz);-webkit-text-stroke:0;text-shadow:none}
+.zahlen b,.fakt b{color:var(--rot-akz);text-shadow:none}
+/* Vorzeile: roter Strich davor, Projekt-Vorzeilen in der Kurzliste rot unterstrichen */
+.kicker::before,.claim::before,.pr .kl::before,.kurz .kl::before{content:"";display:inline-block;width:24px;height:2px;background:var(--rot-akz);vertical-align:middle;margin:-3px 12px 0 0}
+.wrap > .kicker,.kopfteil .kicker{color:#cfcac3}
+/* Werte auf "Ueber TECHNE": Leitsatz mit rotem Rand, Ueberschrift unterstrichen */
+.raster > div > h3 + p[style*="font-style:italic"]{border-left:3px solid var(--rot-akz);padding-left:14px;color:#fff!important}
+/* Anklickbares */
+a{text-decoration-color:var(--rot-akz)}
+nav.haupt > a::after,.gruppe-kopf::after,.kopf-kontakt a.ue::after{background:var(--rot-akz)}
+.gruppe-menue{border-top:2px solid var(--rot-akz)}
+.gruppe-menue a:hover{box-shadow:inset 3px 0 0 var(--rot-akz)}
+.mehr{border-bottom:2px solid var(--rot-akz)}
+.mehr:hover{border-bottom-color:#fff}
+.knopf,.kontakt-knopf{border-color:var(--rot-akz)}
+.knopf.klar{border:2px solid var(--rot-akz)}
+.knopf:hover,.knopf.klar:hover,.kontakt-knopf:hover{background:var(--rot-akz);color:#fff;border-color:var(--rot-akz)}
+.thema::after{border-color:var(--rot-akz)}
+.wer a::before,.kurz a::before{background:var(--rot-akz)}
+.aktion .wrap,.aktion .knopf,.aktion .knopf.klar{border-color:var(--rot-akz)}
+.aktion .knopf:hover,.aktion .knopf.klar:hover{background:var(--rot-akz);border-color:var(--rot-akz)}
+table.tab th{border-bottom:2px solid var(--rot-akz)}
+/* Telefon und E-Mail: weiss mit roter Unterstreichung (rote Schrift waere auf Schwarz zu schwach) */
+a[href^="tel:"]:not(.knopf):not(.kontakt-knopf),a[href^="mailto:"]:not(.knopf):not(.kontakt-knopf){color:#fff;text-decoration:underline;text-decoration-color:var(--rot-akz);text-decoration-thickness:2px}
+[style*="color:var(--rot)"]{color:#fff!important;text-decoration:underline!important;text-decoration-color:var(--rot-akz)!important;text-decoration-thickness:2px!important}
+::selection{background:var(--rot-akz);color:#fff}
+
+/* ---- 4 · Einsatzgebiet als Zeichnung ---- */
+.geo{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(26px,4vw,64px);align-items:center;margin-top:clamp(28px,4vw,48px)}
+.geo-bild{margin:0}
+.geo-bild svg{display:block;width:100%;height:auto}
+.geo-bild figcaption{font-family:var(--mono);font-size:.76rem;color:var(--leise);margin-top:12px}
+.geo-ort circle{fill:#fff}
+.geo-ort text{font-family:var(--mono);font-size:12px;fill:#e4e0da;letter-spacing:.04em}
+.geo-sitz line{stroke:var(--rot-akz);stroke-width:1.6}
+.geo-sitz circle{fill:var(--rot-akz)}
+.geo-sitz path{stroke:rgba(255,255,255,.28);stroke-width:1}
+.geo-sitz text.ms{fill:#fff;letter-spacing:.2em}
+.geo-liste{list-style:none;margin:0}
+.geo-liste li{border-top:1px solid var(--linie);padding:14px 0;font-size:var(--f-nb);color:#bfbbb5;max-width:46ch}
+.geo-liste li span{display:block;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:#fff;margin-bottom:6px}
+.geo-liste li span::before{content:"";display:inline-block;width:16px;height:2px;background:var(--rot-akz);vertical-align:middle;margin:-3px 10px 0 0}
+.geo-ort .ns{display:none}
+@media (max-width:900px){.geo{grid-template-columns:minmax(0,1fr)}.geo-liste li{max-width:none}}
+@media (max-width:760px){.geo-ort text{font-size:16px}.geo-bild .ms{font-size:15px}.geo-ort .nb{display:none}.geo-ort .ns{display:block}}
+
+/* ---- 5 · Bewegung beim Lesen ---- */
+html.js-dyn .zeig{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s cubic-bezier(.22,.61,.36,1)}
+html.js-dyn .zeig.da{opacity:1;transform:none}
+html.js-zeichen .motiv:not(.lauft) *,html.js-zeichen .motiv:not(.lauft) *::before,html.js-zeichen .motiv:not(.lauft) *::after,
+html.js-zeichen .achse:not(.lauft) *,html.js-zeichen .achsende:not(.lauft) *{animation-play-state:paused}
+@media (prefers-reduced-motion:reduce){html.js-dyn .zeig{opacity:1!important;transform:none!important;transition:none}}
+header.top{position:sticky}
+.fortschritt{position:absolute;left:0;bottom:-2px;height:2px;width:0;background:#fff;opacity:.85;transition:width .12s linear}
+ol.folge li::after{content:"";position:absolute;left:0;top:-1px;height:2px;width:0;background:var(--rot-akz);transition:width .55s ease}
+ol.folge li.phase-da::after{width:100%}
+ol.folge li.phase-da b{color:#fff}
+
+/* ---- Vergleichsregler (nur mit "Bildplatzhalter einblenden", bis ein echtes Bildpaar vorliegt) ---- */
+.vgl{position:relative;overflow:hidden;aspect-ratio:3/2;--p:50%;background:#0b0b0b;touch-action:pan-y;display:none}
+.mit-platzhalter .vgl{display:block}
+.mit-platzhalter .vgl-ersatz{display:none}
+.vgl img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;-webkit-mask-image:none!important;mask-image:none!important}
+.vgl img.oben{clip-path:inset(0 calc(100% - var(--p)) 0 0)}
+.vgl input[type=range]{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;-webkit-appearance:none;appearance:none;background:none}
+.vgl input[type=range]:focus-visible{opacity:1;outline:2px solid #fff;outline-offset:-4px}
+.vgl .griff{position:absolute;top:0;bottom:0;left:var(--p);width:2px;background:#fff;pointer-events:none}
+.vgl .griff::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;transform:translate(-50%,-50%);border:2px solid var(--rot-akz);border-radius:50%;background:rgba(5,5,5,.75)}
+.vgl .mark{position:absolute;bottom:12px;font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(5,5,5,.75);padding:5px 10px;pointer-events:none}
+.vgl .mark.l{left:12px}.vgl .mark.r{right:12px}
+.vgl-hinweis{display:none;font-family:var(--mono);font-size:.78rem;color:var(--leise);margin-top:10px}
+.mit-platzhalter .vgl-hinweis{display:block}
+
+/* ---- Lichtfarbe 2700-6500 K ---- */
+.kt{margin-top:clamp(28px,4vw,48px)}
+.kt-szene{margin:0}
+.kt-szene svg{display:block;width:100%;height:auto}
+.kt .kegel-a{stop-color:rgb(var(--lf));stop-opacity:.5}
+.kt .kegel-m{stop-color:rgb(var(--lf));stop-opacity:.17}
+.kt .kegel-b{stop-color:rgb(var(--lf));stop-opacity:0}
+.kt .leucht{fill:rgb(var(--lf))}
+.kt .linie{stroke:rgba(255,255,255,.52);stroke-width:1.5;fill:none;stroke-linejoin:round}
+.kt .linie-fein{stroke:rgba(255,255,255,.18);stroke-width:1;fill:none}
+.kt .ms{fill:#8e8a84}
+.kt-steuer{max-width:520px;margin:26px auto 0;text-align:center}
+.kt-wert{display:block;font-family:var(--mono);font-size:1rem;color:#fff;letter-spacing:.1em}
+.kt-wert b{font-size:2.1rem;font-weight:400;color:rgb(var(--lf))}
+.kt-name{display:block;font-size:.72rem;letter-spacing:.26em;text-transform:uppercase;color:var(--leise);margin-top:8px}
+.kt-regler{-webkit-appearance:none;appearance:none;display:block;width:100%;height:10px;margin:20px 0 10px;cursor:ew-resize;background:linear-gradient(90deg,#ffc377,#ffdfb4 24%,#fff 47%,#e2f0ff 72%,#bfdfff);border:1px solid rgba(255,255,255,.28)}
+.kt-regler:focus-visible{outline:2px solid #fff;outline-offset:4px}
+.kt-regler::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:30px;background:#080808;border:2px solid var(--rot-akz);cursor:ew-resize}
+.kt-regler::-moz-range-thumb{width:14px;height:28px;border-radius:0;background:#080808;border:2px solid var(--rot-akz);cursor:ew-resize}
+.kt-skala{display:flex;justify-content:space-between;font-family:var(--mono);font-size:.72rem;color:var(--leise)}
+
+/* ---- v6.1 (11.12.2026, Rueckmeldung Ivan) ---- */
+/* Menue: der rote Hover-Balken nur an den Themen, nicht an Bereichskopf und "Alle Leistungen" */
+.gruppe-menue.mega a.bk:hover,.gruppe-menue.mega a.alle:hover{box-shadow:none}
+/* zentrierte Vorzeilen ohne Strich davor - die rote Linie steht dort schon unter der Ueberschrift */
+.wrap > .kicker::before,.kopfteil .kicker::before,.pfad .kicker::before,.hero .claim::before{display:none}
+/* Fuss: rote Linie ueber die volle Wortbreite */
+footer.fuss h4{display:inline-block}
+footer.fuss h4::after{width:100%}
+/* ---- v6.2 (11.12.2026, Rueckmeldung Ivan): rote Linie unter Ueberschriften ueber die volle Textbreite statt kurzer Strich ---- */
+.wrap > h2,.kopfteil h2,.hero h1,.insel h3{width:fit-content;margin-left:auto;margin-right:auto}
+.split h2{width:fit-content}
+.wrap > h2::after,.kopfteil h2::after,.hero h1::after,.split h2::after,.insel h3::after{width:100%}
+.aktion h2{width:auto}
+/* ---- v6.3 (11.12.2026): mehrere Links nebeneinander mit Abstand; Spalten mit Link enden auf gleicher Hoehe ---- */
+p:has(> .mehr + .mehr):not(.pfad p){display:flex;flex-wrap:wrap;column-gap:26px;align-items:flex-start}
+.raster > div:has(> p:last-child > .mehr){display:flex;flex-direction:column}
+.raster > div:has(> p:last-child > .mehr) > p:last-child{margin-top:auto;padding-top:4px}
+/* Telefonnummer im Kopf ohne Unterstreichung */
+.kopf-kontakt a.tel,nav.haupt a[href^="tel:"]{text-decoration:none!important;color:#e8e5e0}
+
+/* ================================================================
+   Fassung v7 (11.12.2026) — Komposition an einer Mittelachse
+   Ordnungsprinzipien (Ching, Form Space Order): Achse · Symmetrie ·
+   Rhythmus (Wechsel) · Bezugslinie · Hierarchie.
+   1 Eine senkrechte Achse durch jede Seite. Jeder Block sitzt entweder
+     mittig auf ihr oder ist um sie gespiegelt.
+   2 Bild und Text als Paar wie die Projekte der Startseite: 50/50 um die
+     Achse, Punkt auf der Achse, Seiten wechseln von Paar zu Paar, der
+     Text liegt immer an der Achse an.
+   3 Text ohne Bild: eine Spalte, mittig auf der Achse.
+   4 Zwei Textspalten: gleich breit, Fuge auf der Achse.
+   5 Blocksatz mit Silbentrennung: Absaetze fuellen ihre Flaeche.
+   6 Keine Striche vor Vorzeilen; Rot nur als Linie unter Ueberschriften,
+     an Ziffern, Rahmen und Anklickbarem.
+   ================================================================ */
+:root{--fuge:clamp(56px,7vw,120px)}
+
+/* 6 · Vorzeilen ohne Strich */
+.kicker::before,.claim::before,.pr .kl::before,.kurz .kl::before,.geo-liste li span::before{display:none!important}
+
+/* 5 · Blocksatz mit Silbentrennung */
+main p,main li{-webkit-hyphens:auto;hyphens:auto}
+@media (min-width:901px){
+:where(.wrap > p,.split p,.raster p,.karte p,.kurz p,.pr p,.geo-liste li,.agb p,.kasten p){text-align:justify}
+.pr.dreh p,.split.paar:not(.links) p{text-align-last:right}
+}
+p[style*="font-style:italic"]{text-align:left}
+:where(p:has(> .mehr),p:has(> .knopf),.pfad p,.nach,.intro,.kopfteil p,.hero p,.aktion p,figcaption,.insel .satz,.vgl-hinweis){text-align:inherit}
+.wrap > p:has(> .mehr:only-child){text-align:center}
+
+/* 2 · Bild-Text-Paar */
+.split.paar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--fuge);align-items:center;position:relative}
+.split.paar::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,rgba(255,255,255,.34) 8%,rgba(255,255,255,.34) 92%,transparent)}
+.split.paar::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:11px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px var(--bg),0 0 0 6px var(--rot-akz);z-index:2}
+.split.paar > *{order:1}
+.split.paar > :is(.ph,figure,div:has(img)){order:2}
+.split.paar.links > :is(.ph,figure,div:has(img)){order:0}
+.split.paar .ph.hat-bild,.split.paar .vgl{aspect-ratio:4/3}
+.split.paar p,.split.paar li{max-width:none}
+/* Text liegt an der Achse an: links der Achse rechtsbuendig, rechts der Achse linksbuendig */
+.split.paar:not(.links) > :not(.ph):not(figure):not(:has(img)){text-align:right}
+.split.paar:not(.links) > :not(.ph):not(figure):not(:has(img)) h2{margin-left:auto}
+.split.paar:not(.links) :is(ul,ol){text-align:left}
+.split.paar :is(.kasten,[style*="border-left"]){text-align:left}
+
+/* 3 · Text ohne Bild: eine Spalte auf der Achse */
+.split.solo{display:block;max-width:760px;margin-left:auto;margin-right:auto}
+.split.solo > .ph:not(.hat-bild){display:none}
+.mit-platzhalter .split.solo > .ph:not(.hat-bild){display:flex;margin-top:30px}
+.split.solo .kicker,.split.solo > div > h2{text-align:center;margin-left:auto;margin-right:auto}
+.split.solo p{max-width:none}
+
+/* 4 · Zwei Textspalten, Fuge auf der Achse */
+.split.duo{grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:var(--fuge)}
+.split.duo p{max-width:none}
+
+/* Raster: Spalten gleich, Text fuellt die Spalte */
+.raster p,.raster li{max-width:none}
+
+/* Karten ohne Foto in einer Reihe mit Fotos: Lichtfeld statt Loch */
+.raster:has(.karte .ph.hat-bild) .karte > .ph:not(.hat-bild){display:block;aspect-ratio:3/2;
+  background:radial-gradient(ellipse 46% 92% at 50% 0%,rgba(var(--warm),.2),rgba(var(--warm),.06) 48%,transparent 78%),#070707;position:relative}
+.raster:has(.karte .ph.hat-bild) .karte > .ph:not(.hat-bild)::after{content:"";position:absolute;left:50%;top:0;width:96px;height:3px;transform:translateX(-50%);background:#fff;box-shadow:0 0 14px 3px rgba(var(--warm),.75)}
+.mit-platzhalter .raster .karte > .ph:not(.hat-bild){background:none}
+.mit-platzhalter .raster .karte > .ph:not(.hat-bild)::after{display:none}
+
+/* schmale Bildschirme: alles untereinander, Bild zuerst, Achse aus */
+@media (max-width:900px){
+  .split.paar,.split.duo{grid-template-columns:minmax(0,1fr);row-gap:28px}
+  .split.paar::before,.split.paar::after{display:none}
+  .split.paar > :is(.ph,figure,div:has(img)){order:0}
+  .split.paar:not(.links) > :not(.ph):not(figure):not(:has(img)){text-align:left}
+  .split.paar:not(.links) > :not(.ph):not(figure):not(:has(img)) h2{margin-left:0}
+}
+
+/* ================================================================
+   Fassung v8 (11.12.2026) — nach den Gestaltungsregeln (Entscheide Ivan)
+   R5  Bewegung: Zeichen laufen einmal (max. 5 s) und ruhen dann;
+       die drei Hauptgebiete der Startseite laufen dauernd.
+   R10 Rot = Original-TECHNE-Rot #660000, nur: Logo, Knoepfe und
+       Tabellenkopf als Flaeche mit weisser Schrift, Rahmen um Kontakt
+       und Aktionsfeld, feine Trennlinie unter dem Kopf.
+       Keine roten Linien unter Ueberschriften, Rot nie als Textfarbe.
+       Links hell unterstrichen. Grosse Ziffern hellgrau.
+   ================================================================ */
+:root{--rot:#660000;--rot-akz:#660000;--hell-linie:rgba(255,255,255,.42)}
+
+/* R5 · Ruhe nach dem ersten Durchlauf */
+.ruht *,.ruht *::before,.ruht *::after{animation-play-state:paused!important}
+.ruht .rv{animation:none!important}
+.ruht .zp{opacity:0}
+.ruht .lad{animation:none!important;opacity:1}
+.ruht .stecker{animation:none!important;transform:translateY(14px)}
+
+/* R10 · keine Linien unter Ueberschriften */
+.wrap > h2::after,.kopfteil h2::after,.hero h1::after,.split h2::after,.insel h3::after,footer.fuss h4::after{display:none!important}
+
+/* R10 · neutrale Gliederung statt roter Linien */
+header.top{border-bottom:1px solid var(--rot)}
+main section + section::after,.pr::before,.split.paar::after,.b-daten main section + section::after{box-shadow:0 0 0 4px var(--bg),0 0 0 5px rgba(255,255,255,.4)}
+.inseln,.themen{border-top-color:rgba(255,255,255,.34)}
+blockquote,.zahlen > div,.fakten .fakt{border-top:1px solid var(--linie)}
+.kasten,.folgt,[style*="#fff4d6"],[style*="border-left:3px solid var(--rot)"]{border-left-color:rgba(255,255,255,.5)!important}
+ul.strich-liste li::before{height:1px;background:rgba(255,255,255,.55)}
+ul.check li::before{border-left:1.5px solid #fff;border-bottom:1.5px solid #fff}
+.raster > div > h3 + p[style*="font-style:italic"]{border-left:2px solid rgba(255,255,255,.5)}
+ol.folge li::after{background:rgba(255,255,255,.5)}
+.thema::after{border-color:rgba(255,255,255,.55)}
+.wer a::before,.kurz a::before{background:rgba(255,255,255,.6)}
+.vgl .griff::before{border-color:#fff}
+.geo-sitz line{stroke:#fff}
+.geo-sitz circle{fill:#fff}
+
+/* R10 · grosse Ziffern hellgrau, die gerade gelesene weiss */
+ol.folge li::before,ol.folge.knapp li::before{color:rgba(255,255,255,.42)!important;-webkit-text-stroke-width:0!important}
+ol.folge li.phase-da::before{color:#fff!important}
+.pr .nr{color:rgba(255,255,255,.42)}
+
+/* R10 · Anklickbares: hell unterstrichen statt rot */
+a{text-decoration-color:var(--hell-linie)}
+a:hover{text-decoration-color:#fff}
+nav.haupt > a::after,.gruppe-kopf::after,.kopf-kontakt a.ue::after{background:#fff}
+.gruppe-menue{border-top:1px solid var(--linie)}
+.gruppe-menue a:hover{box-shadow:inset 2px 0 0 #fff}
+.mehr{border-bottom:1px solid var(--hell-linie)}
+.mehr:hover{border-bottom-color:#fff}
+a[href^="tel:"]:not(.knopf):not(.kontakt-knopf),a[href^="mailto:"]:not(.knopf):not(.kontakt-knopf){text-decoration-color:var(--hell-linie);text-decoration-thickness:1px}
+[style*="color:var(--rot)"]{text-decoration-color:var(--hell-linie)!important;text-decoration-thickness:1px!important}
+::selection{background:#fff;color:#000}
+
+/* R10 · Rot bleibt: Knoepfe als Flaeche, Rahmen um Kontakt und Aktionsfeld, Tabellenkopf */
+.knopf{background:var(--rot);border-color:var(--rot)}
+.knopf:hover{background:#fff;color:#000;border-color:#fff}
+.knopf.klar{background:transparent;border:2px solid var(--rot)}
+.knopf.klar:hover{background:var(--rot);color:#fff;border-color:var(--rot)}
+.kontakt-knopf{border:2px solid var(--rot)}
+.kontakt-knopf:hover{background:var(--rot);border-color:var(--rot);color:#fff}
+.aktion .wrap{border-color:var(--rot)}
+.aktion .knopf{background:var(--rot);border-color:var(--rot)}
+.aktion .knopf:hover{background:#fff;color:#000;border-color:#fff}
+.aktion .knopf.klar{border-color:var(--rot)}
+.aktion .knopf.klar:hover{background:var(--rot);color:#fff;border-color:var(--rot)}
+table.tab th{background:var(--rot);border-bottom:0}
+
+/* R3 · kein Stimmungsfeld statt Foto: Karten ohne Foto zeigen nur Text.
+   In Reihen mit gemischten Karten steht der Text oben und das Foto darunter,
+   damit Vorzeilen und Titel einer Reihe auf gleicher Hoehe beginnen (R6). */
+.raster:has(.karte .ph.hat-bild) .karte > .ph:not(.hat-bild){display:none!important}
+.mit-platzhalter .raster:has(.karte .ph.hat-bild) .karte > .ph:not(.hat-bild){display:flex!important}
+.raster:has(.karte > .ph:not(.hat-bild)):has(.karte > .ph.hat-bild) .karte{display:flex;flex-direction:column}
+.raster:has(.karte > .ph:not(.hat-bild)):has(.karte > .ph.hat-bild) .karte > .inhalt{order:1;border-top:1px solid var(--linie);padding-top:18px}
+.raster:has(.karte > .ph:not(.hat-bild)):has(.karte > .ph.hat-bild) .karte > .ph{order:2;margin-top:20px}
+
+/* R12 · nichts unter 12 px */
+.fz,.geo-liste li span,.vgl .mark,.kurz .kl,.pr .kl{font-size:.78rem}
