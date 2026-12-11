@@ -1064,3 +1064,26 @@ table.tab th{background:var(--rot);border-bottom:0}
 
 /* R12 · nichts unter 12 px */
 .fz,.geo-liste li span,.vgl .mark,.kurz .kl,.pr .kl{font-size:.78rem}
+
+/* ---- v8.1 (11.12.2026, Rueckmeldung Ivan „mehr Rot, zu monoton“) ----
+   Original-Rot #660000 bleibt. Auf Schwarz traegt es nur als Flaeche mit
+   weisser Schrift (Regel 10) – deshalb mehr rote Flaechen im Kleinen:
+   Vorzeilen der Abschnitte als rote Marke, Nummern als rote Quadrate,
+   ein warmer roter Schein im Aktionsfeld. */
+/* Vorzeile ueber jeder Abschnittsueberschrift: weiss auf Rot */
+.wrap > .kicker,.kopfteil > .kl,.split .kicker,.hero .claim{display:inline-block;background:var(--rot);color:#fff;padding:5px 12px 4px;letter-spacing:.24em;line-height:1.5}
+.wrap > .kicker,.kopfteil > .kl,.hero .claim{display:table;margin-left:auto;margin-right:auto}
+.split.paar:not(.links) .kicker{float:none;margin-left:auto;display:table}
+.split.solo .kicker{display:table;margin-left:auto;margin-right:auto}
+.pfad .kicker{display:table;margin-left:auto;margin-right:auto}
+/* Projektnummern der Startseite: weisse Ziffer im roten Quadrat */
+.pr .nr{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;font-size:1.9rem!important;font-weight:700;color:#fff!important;background:var(--rot);letter-spacing:-.02em;margin-bottom:14px}
+/* Schritte 01–0n: weisse Ziffer im roten Quadrat, der gerade gelesene heller umrandet */
+ol.folge li::before{top:24px!important;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.15rem!important;font-weight:700;color:#fff!important;background:var(--rot);letter-spacing:0}
+ol.folge.knapp li::before{top:12px!important;width:36px;height:36px;font-size:.95rem!important}
+ol.folge li.phase-da::before{box-shadow:0 0 0 2px #fff}
+/* Aktionsfeld: warmer roter Schein von oben statt nur Rahmen */
+.aktion .wrap{background:radial-gradient(ellipse 70% 100% at 50% 0%,rgba(102,0,0,.55),rgba(102,0,0,.18) 55%,transparent 85%),#070707;box-shadow:0 0 46px rgba(102,0,0,.55)}
+/* Kopf: etwas kraeftigere rote Linie */
+header.top{border-bottom:2px solid var(--rot)}
+@media (max-width:900px){.pr .nr{width:52px;height:52px;font-size:1.5rem!important}}
