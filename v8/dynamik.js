@@ -1,5 +1,5 @@
 /* ================================================================
-   TECHNE Website-Prototyp v6 — Bewegung beim Lesen (11.12.2026)
+   TECHNE Website-Prototyp v6 – Bewegung beim Lesen (11.12.2026)
    Ersetzt den bewegten Logo-Schein durch ruhigere Mittel:
      1 Inhalte treten beim Lesen ein (einmalig)
      2 Zeichen laufen nur, solange sie im Blickfeld stehen

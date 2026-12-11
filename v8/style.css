@@ -1,5 +1,5 @@
 /* ================================================================
-   TECHNE Website-Prototyp v4 — Gestaltung D „Lichtkegel" (26.11.2026)
+   TECHNE Website-Prototyp v4 – Gestaltung D „Lichtkegel" (26.11.2026)
    Drop-in fuer die Klassen des Prototyps. Tiefes Schwarz, Licht als
    Gestaltungsmittel, Ueberschriften in normaler Schrift, zentriert.
    Rot ausschliesslich #660000 und nur als Flaeche unter weisser Schrift.
@@ -375,7 +375,7 @@ section{padding:var(--pad) 0}
 header.top{border-bottom:2px solid var(--rot);box-shadow:0 6px 26px -6px rgba(102,0,0,.8)}
 .top-in{gap:16px}
 .logo{position:relative;z-index:0;display:flex;align-items:center;justify-content:center;height:100%;padding:0 18px}
-/* Kein Lichtfleck mehr hinter dem Logo: der bewegte Grund hebt es ab — Lichtkegel · Blitze · Nullen und Einsen */
+/* Kein Lichtfleck mehr hinter dem Logo: der bewegte Grund hebt es ab – Lichtkegel · Blitze · Nullen und Einsen */
 .lf{position:absolute;z-index:-1;left:50%;top:0;width:460px;height:100%;transform:translateX(-50%);overflow:hidden;pointer-events:none}
 .lf-strom,.lf-daten{-webkit-mask-image:radial-gradient(ellipse 50% 72% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 50% 72% at 50% 50%,#000 58%,transparent 100%)}
 .lf canvas{position:absolute;left:0;top:0;width:100%;height:100%}
@@ -758,7 +758,7 @@ figure.bildfig figcaption{font-family:var(--mono);font-size:.8rem;letter-spacing
    1 Logo ruhig, ohne Lichtsaum und Lichtband
    2 Rot sichtbar machen: #660000 hat auf Schwarz nur 1,5:1 Kontrast und
      verschwindet. Fuer Linien, Marken und grosse Ziffern auf dunklem Grund
-     gilt das aufgehellte TECHNE-Rot CMYK 0/100/100/35 (= #A60000) — der
+     gilt das aufgehellte TECHNE-Rot CMYK 0/100/100/35 (= #A60000) – der
      Sonderfall aus der wellhotel-Anzeige, Nachtrag im CI-Brief offen.
      Flaechenrot #660000 bleibt fuer Knoepfe und Tabellenkopf.
    3 weniger Weiss: Fliesstext leicht zurueck, Ueberschriften fett,
@@ -793,7 +793,7 @@ blockquote,.zahlen > div,.fakten .fakt{border-top:2px solid var(--rot-akz)}
 [style*="border-left:3px solid var(--rot)"]{border-left-color:var(--rot-akz)!important}
 ul.strich-liste li::before{height:2px;background:var(--rot-akz)}
 ul.check li::before{border-left:2px solid var(--rot-akz);border-bottom:2px solid var(--rot-akz)}
-/* grosse Ziffern voll in Rot — gross genug, dass das dunklere Rot traegt */
+/* grosse Ziffern voll in Rot – gross genug, dass das dunklere Rot traegt */
 ol.folge li::before,ol.folge.knapp li::before{color:var(--rot-akz);-webkit-text-stroke-width:0}
 .pr .nr{color:var(--rot-akz);-webkit-text-stroke:0;text-shadow:none}
 .zahlen b,.fakt b{color:var(--rot-akz);text-shadow:none}
@@ -910,7 +910,7 @@ p:has(> .mehr + .mehr):not(.pfad p){display:flex;flex-wrap:wrap;column-gap:26px;
 .kopf-kontakt a.tel,nav.haupt a[href^="tel:"]{text-decoration:none!important;color:#e8e5e0}
 
 /* ================================================================
-   Fassung v7 (11.12.2026) — Komposition an einer Mittelachse
+   Fassung v7 (11.12.2026) – Komposition an einer Mittelachse
    Ordnungsprinzipien (Ching, Form Space Order): Achse · Symmetrie ·
    Rhythmus (Wechsel) · Bezugslinie · Hierarchie.
    1 Eine senkrechte Achse durch jede Seite. Jeder Block sitzt entweder
@@ -985,7 +985,7 @@ p[style*="font-style:italic"]{text-align:left}
 }
 
 /* ================================================================
-   Fassung v8 (11.12.2026) — nach den Gestaltungsregeln (Entscheide Ivan)
+   Fassung v8 (11.12.2026) – nach den Gestaltungsregeln (Entscheide Ivan)
    R5  Bewegung: Zeichen laufen einmal (max. 5 s) und ruhen dann;
        die drei Hauptgebiete der Startseite laufen dauernd.
    R10 Rot = Original-TECHNE-Rot #660000, nur: Logo, Knoepfe und
