@@ -1165,3 +1165,8 @@ main .achse + section:is(:has(> .wrap > .kicker:first-child),:has(> .wrap > .kop
 /* Belege mit und ohne Bild in einer Reihe: Text oben, Bilder unten bündig */
 .raster:has(.karte > .ph:not(.hat-bild)):has(.karte > .ph.hat-bild) .karte > .inhalt{margin-bottom:20px}
 .raster:has(.karte > .ph:not(.hat-bild)):has(.karte > .ph.hat-bild) .karte > .ph.hat-bild{margin-top:auto}
+/* v9 – Beispielzeile unter den vier Fähigkeiten (EU-Gebäuderichtlinie) */
+.raster .bsp{color:var(--leise);font-size:.9rem;margin-top:12px;padding-top:12px;border-top:1px solid var(--linie)}
+.raster .bsp::before{content:"Beispiel: ";color:#f1efec}
+.hero .lead.lead-zusatz{font-size:1rem;color:var(--leise);margin-top:-6px}
+.tab-huelle + p,.tab-huelle + .kasten{margin-top:30px}
