@@ -902,3 +902,9 @@ footer.fuss h4::after{width:100%}
 .split h2{width:fit-content}
 .wrap > h2::after,.kopfteil h2::after,.hero h1::after,.split h2::after,.insel h3::after{width:100%}
 .aktion h2{width:auto}
+/* ---- v6.3 (11.12.2026): mehrere Links nebeneinander mit Abstand; Spalten mit Link enden auf gleicher Hoehe ---- */
+p:has(> .mehr + .mehr):not(.pfad p){display:flex;flex-wrap:wrap;column-gap:26px;align-items:flex-start}
+.raster > div:has(> p:last-child > .mehr){display:flex;flex-direction:column}
+.raster > div:has(> p:last-child > .mehr) > p:last-child{margin-top:auto;padding-top:4px}
+/* Telefonnummer im Kopf ohne Unterstreichung */
+.kopf-kontakt a.tel,nav.haupt a[href^="tel:"]{text-decoration:none!important;color:#e8e5e0}
