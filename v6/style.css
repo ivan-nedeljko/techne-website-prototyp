@@ -897,3 +897,8 @@ ol.folge li.phase-da b{color:#fff}
 /* Fuss: rote Linie ueber die volle Wortbreite */
 footer.fuss h4{display:inline-block}
 footer.fuss h4::after{width:100%}
+/* ---- v6.2 (11.12.2026, Rueckmeldung Ivan): rote Linie unter Ueberschriften ueber die volle Textbreite statt kurzer Strich ---- */
+.wrap > h2,.kopfteil h2,.hero h1,.insel h3{width:fit-content;margin-left:auto;margin-right:auto}
+.split h2{width:fit-content}
+.wrap > h2::after,.kopfteil h2::after,.hero h1::after,.split h2::after,.insel h3::after{width:100%}
+.aktion h2{width:auto}
