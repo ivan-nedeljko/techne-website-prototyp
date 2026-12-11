@@ -1087,3 +1087,17 @@ ol.folge li.phase-da::before{box-shadow:0 0 0 2px #fff}
 /* Kopf: etwas kraeftigere rote Linie */
 header.top{border-bottom:2px solid var(--rot)}
 @media (max-width:900px){.pr .nr{width:52px;height:52px;font-size:1.5rem!important}}
+
+/* ---- v8.2 (11.12.2026, Rueckmeldung Ivan): Unterstriche wieder rot, aber dezent ----
+   Linie unter Ueberschriften ueber die Textbreite, 2 px im Original-Rot;
+   Links und Textlinks rot unterstrichen statt hell. */
+.wrap > h2::after,.kopfteil h2::after,.hero h1::after,.split h2::after,.insel h3::after{display:block!important;content:"";height:2px;width:100%;margin:18px auto 0;background:var(--rot);box-shadow:none}
+.split.paar:not(.links) > :not(.ph):not(figure):not(:has(img)) h2::after{margin-left:auto;margin-right:0}
+.split.paar.links h2::after,.split.duo h2::after{margin-left:0}
+.insel h3::after{margin:12px auto 0}
+.aktion h2::after{display:none!important}
+a,a[href^="tel:"]:not(.knopf):not(.kontakt-knopf),a[href^="mailto:"]:not(.knopf):not(.kontakt-knopf){text-decoration-color:var(--rot);text-decoration-thickness:2px}
+[style*="color:var(--rot)"]{text-decoration-color:var(--rot)!important;text-decoration-thickness:2px!important}
+a:hover{text-decoration-color:#fff}
+.mehr{border-bottom:2px solid var(--rot)}
+.mehr:hover{border-bottom-color:#fff}
