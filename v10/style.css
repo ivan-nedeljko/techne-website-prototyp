@@ -1188,3 +1188,6 @@ p,li{max-width:var(--zeile)}
 main p,main li{hyphenate-limit-chars:6 3 2;text-wrap:pretty}
 /* Kundengruppen: Leitsatz als eigene Zeile statt Gedankenstrich */
 .wer em.leit{display:block;font-style:normal;color:#fff;margin-bottom:6px}
+/* v10 Kontrolllauf: Zeichen der drei Fachgebiete auf der Startseite waren seit v9 unsichtbar –
+   die Kachel ist ab Tablet ein zentrierter Flex-Container, das Zeichen schrumpfte dabei auf 0 px Breite */
+@media (min-width:901px){.insel > .mini{align-self:stretch}}
