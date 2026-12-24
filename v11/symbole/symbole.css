@@ -1,0 +1,6 @@
+/* TECHNE Symbole, Fassung Werkplan. Ersetzt zeichen-v10.css */
+/* Der Platzhalter gibt die Groesse vor, das Bild fuellt ihn nur: sonst schrumpfen beide in Flex-Kacheln gegenseitig */
+.zslot{position:relative;box-sizing:border-box;width:100%;aspect-ratio:5/3;margin:0 auto 16px}
+.zslot canvas,.zslot img{position:absolute;inset:0;display:block;width:100%;height:100%}
+.zslot.gross{max-width:640px}
+.zslot.mini{max-width:440px}

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="de-AT">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>DALI-Lichtsteuerung programmieren | TECHNE Wien und NÖ</title>
+<meta name="description" content="DALI-2 und DMX: jede Leuchte einzeln adressiert, Gruppen, Szenen, einstellbare Lichtfarbe und Notlicht. Programmiert, dokumentiert und an KNX oder die Leitebene angebunden.">
+<link rel="canonical" href="https://techne.co.at/dali/">
+<link rel="icon" href="bilder/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="symbole/symbole.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Electrician",
+   "@id": "https://techne.co.at/#organisation",
+   "name": "TECHNE e.U.",
+   "alternateName": "TECHNE",
+   "url": "https://techne.co.at/",
+   "logo": "https://techne.co.at/bilder/techne-logo.png",
+   "image": "https://techne.co.at/bilder/techne-logo.png",
+   "slogan": "Integrität. Technologie. Kompetenz.",
+   "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Franz Josef-Straße 43-45/1/3",
+    "postalCode": "2344",
+    "addressLocality": "Maria Enzersdorf",
+    "addressRegion": "Niederösterreich",
+    "addressCountry": "AT"
+   },
+   "telephone": "+43 676 4457771",
+   "email": "office@techne.co.at",
+   "openingHoursSpecification": [
+    {
+     "@type": "OpeningHoursSpecification",
+     "dayOfWeek": [
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday"
+     ],
+     "opens": "08:00",
+     "closes": "16:30"
+    }
+   ],
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Wien"
+    },
+    {
+     "@type": "State",
+     "name": "Niederösterreich"
+    }
+   ],
+   "vatID": "ATU69526024",
+   "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "Firmenbuchnummer",
+    "value": "FN 549530h"
+   },
+   "knowsAbout": [
+    "Elektrotechnik",
+    "Lichtplanung",
+    "Lichtberechnung nach ÖNORM EN 12464-1",
+    "E-Befund nach OVE E 8101",
+    "Sicherheitsbeleuchtung",
+    "KNX",
+    "DALI-2",
+    "Smart Home",
+    "Gebäudeleittechnik",
+    "EU-Gebäuderichtlinie (EPBD)",
+    "Ladeinfrastruktur",
+    "Photovoltaik"
+   ],
+   "sameAs": [
+    "https://www.knxaustria.at/knx-profis/techne-e-u/"
+   ]
+  },
+  {
+   "@type": "WebSite",
+   "@id": "https://techne.co.at/#website",
+   "url": "https://techne.co.at/",
+   "name": "TECHNE",
+   "inLanguage": "de-AT",
+   "publisher": {
+    "@id": "https://techne.co.at/#organisation"
+   }
+  },
+  {
+   "@type": "WebPage",
+   "@id": "https://techne.co.at/dali/#seite",
+   "url": "https://techne.co.at/dali/",
+   "name": "DALI-Lichtsteuerung programmieren | TECHNE Wien und NÖ",
+   "isPartOf": {
+    "@id": "https://techne.co.at/#website"
+   },
+   "inLanguage": "de-AT",
+   "description": "DALI-2 und DMX: jede Leuchte einzeln adressiert, Gruppen, Szenen, einstellbare Lichtfarbe und Notlicht. Programmiert, dokumentiert und an KNX oder die Leitebene angebunden.",
+   "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+     {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Startseite",
+      "item": "https://techne.co.at/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Gebäudeautomation",
+      "item": "https://techne.co.at/automation/"
+     },
+     {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "DALI-Lichtsteuerung",
+      "item": "https://techne.co.at/dali/"
+     }
+    ]
+   },
+   "mainEntity": {
+    "@id": "https://techne.co.at/dali/#leistung"
+   }
+  },
+  {
+   "@type": "Service",
+   "name": "DALI-Lichtsteuerung",
+   "provider": {
+    "@id": "https://techne.co.at/#organisation"
+   },
+   "areaServed": [
+    {
+     "@type": "City",
+     "name": "Wien"
+    },
+    {
+     "@type": "State",
+     "name": "Niederösterreich"
+    }
+   ],
+   "url": "https://techne.co.at/dali/",
+   "description": "DALI-2 und DMX: jede Leuchte einzeln adressiert, Gruppen, Szenen, einstellbare Lichtfarbe und Notlicht. Programmiert, dokumentiert und an KNX oder die Leitebene angebunden.",
+   "@id": "https://techne.co.at/dali/#leistung"
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt springen</a>
+<div class="proto"><span><b>Prototyp v11</b> · Entwurf zur Abstimmung, nicht die offizielle Website.</span></div>
+<header class="top"><div class="top-in"><nav class="haupt" id="hauptnav" aria-label="Hauptnavigation"><div class="gruppe aktiv"><button type="button" class="gruppe-kopf" aria-expanded="false">Leistungen<span class="pfeil"></span></button><div class="gruppe-menue mega"><div><a class="bk" href="lichtplanung.html">Lichtplanung</a><a href="lichtberechnung.html">Lichtberechnung</a><a href="lichtkonzept.html">Lichtkonzept</a><a href="sicherheitsbeleuchtung.html">Sicherheitsbeleuchtung</a><a href="hinterleuchtung.html">Hinterleuchtungstechnik</a></div><div><a class="bk" href="elektrotechnik.html">Elektrotechnik</a><a href="pruefen.html">Prüfen und E-Befund</a><a href="elektroplanung.html">Elektroplanung und Installation</a><a href="wartung.html">Wartungsvertrag</a><a href="netzanalyse.html">Netzanalyse</a><a href="ladeinfrastruktur.html">Ladeinfrastruktur und Photovoltaik</a></div><div><a class="bk" href="automation.html">Gebäudeautomation</a><a href="knx.html">KNX</a><a href="#inhalt" class="aktiv" aria-current="page">DALI-Lichtsteuerung</a><a href="smarthome.html">Smart Home</a><a href="gebaeudeleittechnik.html">Gebäudeleittechnik (GLT)</a><a href="gebaeuderichtlinie.html">EU-Gebäuderichtlinie</a></div><a class="alle" href="leistungen.html">Alle Leistungen im Überblick</a></div></div><a href="referenzen.html">Referenzen</a><div class="gruppe"><button type="button" class="gruppe-kopf" aria-expanded="false">Kunden<span class="pfeil"></span></button><div class="gruppe-menue"><a href="architekten.html">Architekten und Planer</a><a href="hotellerie.html">Hotellerie und Gastronomie</a><a href="gewerbe.html">Gewerbe</a><a href="generalunternehmer.html">Generalunternehmer</a><a href="privat.html">Privatkunden</a></div></div><a class="nur-mobil" href="ueber-uns.html">Unternehmen</a><a class="nur-mobil" href="kontakt.html">Kontakt</a><a class="nur-mobil" href="tel:+436764457771">+43 676 4457771</a></nav><a class="logo" href="index.html" aria-label="TECHNE Startseite"><span class="lw"><img class="hl" src="bilder/techne-logo-gradient.svg" alt="TECHNE" width="310" height="52"></span></a><div class="kopf-kontakt"><a class="ue" href="ueber-uns.html">Unternehmen</a><a class="tel" href="tel:+436764457771">+43 676 4457771</a><a class="kontakt-knopf" href="kontakt.html">Kontakt</a><button type="button" class="burger" id="burger" aria-label="Menü öffnen" aria-expanded="false" aria-controls="hauptnav"><span></span><span></span><span></span></button></div></div></header>
+<main id="inhalt" tabindex="-1">
+<section class="held mitte"><div class="wrap">
+<div class="zslot gross" data-z="dali"></div>
+<p class="vor">Gebäudeautomation</p>
+<h1 class="titel">DALI-Lichtsteuerung</h1>
+<p class="ein">Jede Leuchte bekommt eine Adresse. Wir adressieren, gruppieren und programmieren die Szenen selbst, auch in Anlagen, die wir übernehmen.</p>
+</div></section>
+
+<section><div class="wrap paar">
+<div>
+<p class="vor">So funktioniert es</p>
+<h2 class="titel">Jede Leuchte einzeln ansprechbar</h2>
+<div class="satz"><p>DALI ist der Standard für die digitale Lichtsteuerung. Jede Leuchte hat eine Adresse und lässt sich einzeln oder in Gruppen schalten, dimmen und in Szenen einbinden, egal an welchem Stromkreis sie hängt.</p><p>DALI-2 ist die zertifizierte Fassung, bei der Geräte verschiedener Hersteller zusammenarbeiten. Für farbiges Licht in Bars und Lobbys ergänzen wir DMX.</p></div></div>
+<figure class="plan"><a href="bilder/web/DALI-1_plan-programmierung_dunkel.png" aria-label="Bild vergrößern"><img src="bilder/web/DALI-1_plan-programmierung_dunkel.png" width="965" height="896" alt="Oben Ausschnitt aus einem DALI-Steuerungsplan mit Leuchtenbezeichnungen, unten dieselbe Anlage in der DALI-Software mit Adressen, Gruppen und Einstellungen" loading="lazy"></a><figcaption>Steuerungsplan und Programmierung derselben Anlage: jede Leuchte findet sich mit Adresse und Gruppe wieder</figcaption></figure>
+</div></section>
+
+<section class="mitte linie"><div class="wrap">
+<p class="vor">Ihr Vorteil</p>
+<h2 class="titel">Ein Raum, viele Nutzungen</h2>
+<p>Frühstück und Abendbetrieb im selben Restaurant, Vortrag und Empfang im selben Saal: Mit DALI wechselt das Licht auf Knopfdruck oder nach Uhrzeit. Mit einstellbarer Lichtfarbe passt sich auch die Farbe an.</p><p>Präsenz- und Tageslichtregelung senken den Verbrauch, weil Licht nur dort und nur so hell brennt, wie es gebraucht wird.</p><p class="nach"><a class="weiter" href="lichtberechnung.html"><span>Warum Licht am Platz dimmbar sein sollte</span></a></p>
+</div></section>
+
+<section class="mitte linie"><div class="wrap">
+<p class="vor">Umfang</p>
+<h2 class="titel">Was gesteuert wird</h2>
+<ul class="liste"><li>DALI-2 nach IEC 62386: Adressierung, Gruppen, Szenen</li><li>Einstellbare Lichtfarbe (Tunable White)</li><li>DMX für farbiges Licht in Ambiente und Effekt</li><li>Konstantlicht-, Tageslicht- und Präsenzregelung</li><li>Zeit- und Astrosteuerung</li><li>Einbindung der Notbeleuchtung</li><li>Anbindung an KNX oder an die Leitebene</li><li>Dokumentation von Adressen, Gruppen und Szenen</li></ul>
+</div></section>
+
+<section><div class="wrap paar">
+<figure><img src="bilder/web/H-4_32.jpg" width="1800" height="1200" alt="Hotellobby am Abend mit Sitzgruppe, Pendelleuchten und Wandleuchte" loading="lazy"><figcaption>Lobby im ARCOTEL Nike, Linz</figcaption></figure>
+<div>
+<p class="vor">Aus einem Projekt</p>
+<h2 class="titel">Gastronomie und Garage</h2>
+<div class="satz"><p>Im ARCOTEL Nike in Linz haben wir für Bar, Restaurant, Showküche, Lobby und Seminarräume die Elektroinstallation gebaut, die Verteiler errichtet und die DALI-Lichtsteuerung programmiert.</p><p>Danach kam die Garage dazu: Umrüstung auf LED mit Steuerung. Die Anschlussleistung dort sank von 7.018 W auf 3.993 W, um 43 %.</p></div></div>
+</div></section>
+
+<section class="mitte linie"><div class="wrap">
+<p class="vor">Weitere Projekte</p>
+<h2 class="titel">Übernommen und neu programmiert</h2>
+<div class="faelle"><div class="fall"><p class="meta">Privatklinik · Wien</p><h3>Ein Gestaltungsplan, baubar gemacht</h3><p>Den Plan für Empfang und Bistro lieferte der Leuchtenhersteller. Wir haben ihn bemaßt, die DALI-Leuchten gesetzt, in Gruppen gelegt und mit einem Repeater die Leitungslänge zwischen den getrennten Bereichen überbrückt.</p></div><div class="fall"><p class="meta">Medino · Wien</p><h3>Anlage aus der Vornutzung</h3><p>Eine vorgefundene DALI-Anlage mit Zirkadianlicht haben wir aufgenommen, Verkabelung kontrolliert, Treiber getauscht und wieder in Betrieb genommen.</p></div></div><p class="nach"><a class="weiter" href="referenzen.html"><span>Alle Referenzen</span></a></p>
+</div></section>
+
+<section class="mitte linie"><div class="wrap">
+<p class="vor">Mehr zur Gebäudeautomation</p>
+<nav class="mehr-links" aria-label="Mehr zur Gebäudeautomation"><a class="weiter" href="automation.html"><span>Überblick Gebäudeautomation</span></a><a class="weiter" href="knx.html"><span>KNX</span></a><a class="weiter" href="smarthome.html"><span>Smart Home</span></a><a class="weiter" href="gebaeudeleittechnik.html"><span>Gebäudeleittechnik (GLT)</span></a><a class="weiter" href="gebaeuderichtlinie.html"><span>EU-Gebäuderichtlinie</span></a></nav>
+</div></section>
+
+<section class="kontakt"><div class="feld"><h2>Ihre Lichtsteuerung besprechen</h2><p>Sagen Sie uns, welche Räume gesteuert werden sollen und wie sie genutzt werden.</p><div class="knoepfe"><a class="knopf" href="tel:+436764457771">+43 676 4457771</a><a class="knopf zwei" href="mailto:office@techne.co.at">office@techne.co.at</a></div></div></section>
+</main>
+
+<footer class="fuss"><div class="wrap"><img class="fuss-logo" src="bilder/techne-logo-weiss.png" alt="TECHNE" width="283" height="57"><div class="r4"><div><h2 class="firma">TECHNE e.U.</h2><p>Ing. Mst. Ivan Nedeljko<br>Franz Josef-Straße 43-45/1/3<br>2344 Maria Enzersdorf</p><p><a href="tel:+436764457771">+43 676 4457771</a><br><a href="mailto:office@techne.co.at">office@techne.co.at</a><br><a href="kontakt.html">Kontakt und Anfahrt</a></p></div><div><h2>Leistungen</h2><ul><li><a href="lichtplanung.html">Lichtplanung</a></li><li><a href="elektrotechnik.html">Elektrotechnik</a></li><li><a href="automation.html">Gebäudeautomation</a></li><li><a href="leistungen.html">Alle Leistungen</a></li><li><a href="referenzen.html">Referenzen</a></li><li><a href="ueber-uns.html">Unternehmen</a></li></ul></div><div><h2>Kunden</h2><ul><li><a href="architekten.html">Architekten und Planer</a></li><li><a href="hotellerie.html">Hotellerie und Gastronomie</a></li><li><a href="gewerbe.html">Gewerbe</a></li><li><a href="generalunternehmer.html">Generalunternehmer</a></li><li><a href="privat.html">Privatkunden</a></li></ul></div><div><h2>Rechtliches</h2><ul><li><a href="impressum.html">Impressum</a></li><li><a href="impressum.html#datenschutz">Datenschutz</a></li><li><a href="agb.html">AGB</a></li></ul><p>FN 549530h<br>Landesgericht Wiener Neustadt<br>UID ATU69526024</p></div></div><div class="fuss-unten"><span class="claim">Integrität. Technologie. Kompetenz.</span>© 2026 TECHNE e.U.</div></div></footer>
+<script src="seite.js"></script>
+<script src="symbole/symbole.js"></script>
+</body>
+</html>
