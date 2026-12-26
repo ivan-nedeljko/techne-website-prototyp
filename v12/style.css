@@ -128,17 +128,6 @@ main > .kontakt{padding:var(--abschnitt) var(--rand) 0}
 .ruht *{animation-play-state:paused!important}
 
 /* ---- Raumgrafik ---- */
-.raum{width:100%;height:auto}
-.raum .z{opacity:.1;transition:opacity .7s}
-.raum .z.aus{opacity:0}
-.raum .z.grau{opacity:.28;filter:grayscale(1);transition:opacity .7s,filter .7s}
-.raum .z.an{opacity:1;filter:none}
-.raum .strahl{stroke:#ffdca6;stroke-width:2.5;stroke-linecap:round;opacity:0;transition:opacity .7s}
-.raum .strahl.an{opacity:1}
-.raum .nr circle{fill:#050505;stroke:rgba(255,255,255,.6);stroke-width:1.5;transition:fill .4s}
-.raum .nr text{font:700 22px Arial,"Liberation Sans",sans-serif;fill:#fff;text-anchor:middle;transition:fill .4s}
-.raum .nr.an circle{fill:#fff}
-.raum .nr.an text{fill:#000}
 
 /* ---- Prototyp-Leiste ---- */
 .proto{background:#000;border-bottom:1px solid var(--haar);color:var(--leise);font-size:var(--s-bild);line-height:1.4;padding:6px var(--rand);display:flex;flex-wrap:wrap;gap:6px 24px;align-items:center;justify-content:center}
@@ -240,14 +229,9 @@ footer.fuss{margin-top:var(--abschnitt);border-top:2px solid var(--rot);padding:
   .hinweis{padding:0 8px}
   .mitte .weiter{display:flex;justify-content:center}
 }
-@media (max-width:379px){.zeichen text{font-size:19px}.raum .nr text{font-size:27px}.tab td{hyphens:auto;-webkit-hyphens:auto}}
+@media (max-width:379px){.zeichen text{font-size:19px}.tab td{hyphens:auto;-webkit-hyphens:auto}}
 @media (max-width:350px){:root{--s-h1:2rem}.fuss .r4{grid-template-columns:1fr}}
 @media (max-width:360px){.logo img{width:150px}.kopf-kontakt .kontakt-knopf{padding:0 14px}}
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
-  .zeichen .zp{opacity:var(--o)}
-  .zl{stroke-dashoffset:0}
-}
 @media print{header.top,.proto{display:none}}
 .mehr-links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 32px}
 @media (max-width:640px){.mehr-links{flex-direction:column}}
@@ -402,3 +386,12 @@ figure.plan img{background:#0b0b0b}
   .kacheln.fuenf{grid-template-columns:minmax(0,1fr)}
   .kacheln.fuenf .kachel,.kacheln.fuenf .kachel:nth-child(4),.kacheln.fuenf .kachel:nth-child(5){grid-column:auto}
 }
+
+/* Vier Fähigkeiten: Bild und Text in einem Rahmen, damit klar ist, was zusammengehört */
+.spalten.karten{gap:24px}
+.spalten.karten > div{border:1px solid var(--haar);padding:0 24px 24px}
+.spalten.karten .zslot{width:calc(100% + 48px);max-width:none;margin:0 -24px 8px}
+.fuss-rechts{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:4px 24px}
+.ruhe{font:inherit;color:inherit;background:none;border:0;padding:8px 0;min-height:44px;cursor:pointer;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.35)}
+.ruhe:hover{color:#fff;text-decoration-color:currentColor}
+.ruhe[hidden]{display:none}

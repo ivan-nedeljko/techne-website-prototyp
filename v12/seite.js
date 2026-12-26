@@ -1,8 +1,8 @@
-/* TECHNE Website v12: Menü, Zeichen nur im Blickfeld, Raumgrafik */
+/* TECHNE Website v12: Menü, Bewegung anhalten, Raumbild */
 (function () {
   "use strict";
   var W = document.documentElement;
-  var ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var steht = false;
 
   /* Menü */
   var b = document.getElementById("burger"), n = document.getElementById("hauptnav");
@@ -39,25 +39,37 @@
     if (!("IntersectionObserver" in window)) { fn(true); return; }
     new IntersectionObserver(function (e) { fn(e[e.length - 1].isIntersecting); }).observe(el);
   }
-  [].forEach.call(document.querySelectorAll(".zeichen"), function (z) {
-    beobachte(z, function (s) { z.classList.toggle("ruht", !s); });
+
+  /* Bewegung läuft auf jedem Gerät. Wer sie nicht will, hält sie im Fuß an, und das bleibt so. */
+  function lies() { try { return localStorage.getItem("techne-ruhe") === "1"; } catch (e) { return false; } }
+  function merke(j) { try { localStorage.setItem("techne-ruhe", j ? "1" : "0"); } catch (e) {} }
+  [].forEach.call(document.querySelectorAll(".ruhe"), function (k) {
+    function setz(j) {
+      steht = j;
+      if (window.TECHNE_SYMBOLE) window.TECHNE_SYMBOLE.halt(j);
+      k.setAttribute("aria-pressed", j); k.textContent = j ? "Bewegung starten" : "Bewegung anhalten";
+    }
+    k.hidden = false;
+    k.addEventListener("click", function () { setz(!steht); merke(steht); });
+    if (lies()) { setz(true); addEventListener("load", function () { setz(true); }); }
   });
 
-  /* Raumgrafik: die fünf Punkte leuchten der Reihe nach auf, Zeiger oder Fingertipp hält einen fest */
+  /* Raumbild: die acht Werte leuchten der Reihe nach auf, Zeiger oder Fingertipp hält einen fest */
   [].forEach.call(document.querySelectorAll("[data-raum]"), function (r) {
-    var zeilen = [].slice.call(r.querySelectorAll(".punkte li")), i = 0, halt = false, da = false;
+    var zeilen = [].slice.call(r.querySelectorAll(".punkte li")), i = -1, halt = false, da = false;
     function zeig(nr) {
-      i = nr;
-      [].forEach.call(r.querySelectorAll("[data-n]"), function (el) { el.classList.toggle("an", +el.getAttribute("data-n") === nr + 1); });
+      if (nr === i) return;
+      window.RAUM8 = { n: nr, v: i, t: performance.now() }; i = nr;
+      zeilen.forEach(function (z, k) { z.classList.toggle("an", k === nr); });
+      if (steht && window.TECHNE_SYMBOLE) setTimeout(window.TECHNE_SYMBOLE.neu, 450);
     }
     zeilen.forEach(function (z, k) {
       z.addEventListener("pointerenter", function () { halt = true; zeig(k); });
       z.addEventListener("pointerleave", function (e) { if (e.pointerType === "mouse") halt = false; });
     });
     zeig(0);
-    if (ruhig) return;
-    beobachte(r, function (s) { da = s; });
-    setInterval(function () { if (da && !halt && !document.hidden) zeig((i + 1) % zeilen.length); }, 3000);
+    beobachte(r.querySelector("figure"), function (s) { da = s; });
+    setInterval(function () { if (da && !halt && !steht && !document.hidden) zeig((i + 1) % zeilen.length); }, 2000);
   });
 
   /* nur Prototyp: Abstand umschalten */
